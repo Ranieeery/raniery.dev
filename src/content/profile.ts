@@ -84,36 +84,25 @@ export const experience = [
 
 export const projects = [
   {
-    id: "shoppingCart",
-    name: "Shopping-cart-service",
-    repo: "https://github.com/Ranieeery/shopping-cart-service",
+    id: "estante",
+    name: "Estante",
+    repo: null,
     stack: [
-      "Java",
-      "Spring Boot 3",
-      "Spring Data",
-      "Hibernate",
-      "MongoDB",
-      "Redis",
-      "OpenFeign",
-      "Lombok",
-      "Docker",
-      "Swagger",
-    ],
-  },
-  {
-    id: "quickEvent",
-    name: "QuickEvent",
-    repo: "https://github.com/Ranieeery/QuickEvent",
-    stack: [
-      "Java",
-      "Spring Boot 3",
+      "Java 25",
+      "Spring Boot 4",
       "Spring Data JPA",
+      "Hibernate",
+      "Spring Security",
+      "OAuth 2.0",
       "PostgreSQL",
       "Flyway",
-      "Validation",
+      "JUnit",
+      "Mockito",
+      "Testcontainers",
+      "OpenAPI",
       "Docker",
-      "Clean Architecture",
-      "SOLID",
+      "Cloudflare R2",
+      "GitHub Actions",
     ],
   },
   {
@@ -136,38 +125,6 @@ export const projects = [
       "Biome",
       "ffmpeg",
       "ffprobe",
-    ],
-  },
-  {
-    id: "medicalClinic",
-    name: null,
-    repo: "https://github.com/Ranieeery/medical-clinic-api-with-spring",
-    stack: [
-      "Java",
-      "Spring Boot 3",
-      "Spring Data JPA",
-      "Hibernate",
-      "MySQL",
-      "Flyway",
-      "Lombok",
-      "JUnit",
-      "Mockito",
-      "Swagger",
-      "JWT",
-    ],
-  },
-  {
-    id: "chatbot",
-    name: "E-commerce Chatbot",
-    repo: "https://github.com/Ranieeery/ecommerce-chatbot",
-    stack: [
-      "Java",
-      "Spring Boot",
-      "Spring Webflux",
-      "Thymeleaf",
-      "JavaScript",
-      "jQuery",
-      "OpenAI API",
     ],
   },
   {
@@ -196,11 +153,62 @@ export const projects = [
       "GitHub Actions",
     ],
   },
+  {
+    id: "budgetStt",
+    name: "spring-budget-stt",
+    repo: "https://github.com/Ranieeery/spring-budget-stt",
+    stack: [
+      "Java 25",
+      "Spring Boot 4",
+      "Spring Data JPA",
+      "Spring AI",
+      "OpenAI API",
+      "Whisper",
+      "MySQL",
+      "Docker Compose",
+      "Lombok",
+      "Gradle",
+    ],
+  },
+  {
+    id: "poseMeme",
+    name: "pose-to-meme",
+    repo: "https://github.com/Ranieeery/pose-to-meme",
+    stack: [
+      "Python",
+      "MediaPipe",
+      "OpenCV",
+      "scikit-learn",
+      "sentence-transformers",
+      "CLIP",
+      "NumPy",
+      "pytest",
+      "GitHub Actions",
+    ],
+  },
+  {
+    id: "shoppingCart",
+    name: "Shopping-cart-service",
+    repo: "https://github.com/Ranieeery/shopping-cart-service",
+    stack: [
+      "Java",
+      "Spring Boot 3",
+      "Spring Data",
+      "Hibernate",
+      "MongoDB",
+      "Redis",
+      "OpenFeign",
+      "Lombok",
+      "Docker",
+      "Swagger",
+    ],
+  },
 ] as const satisfies readonly {
   id: string;
   /** Proper name shared by both languages; `null` when it is translated. */
   name: string | null;
-  repo: string;
+  /** `null` for a private repository; the project is listed without a link. */
+  repo: string | null;
   stack: readonly string[];
 }[];
 

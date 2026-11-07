@@ -88,34 +88,34 @@ export const en: Dictionary = {
   projects: {
     title: "Projects",
     intro:
-      "A selection of personal projects — mostly backend services, with a few complete products.",
+      "A selection of personal projects, from backend APIs to complete web, mobile and desktop products.",
     repo: "Repository",
+    privateRepo: "Private repository",
     items: {
+      estante: {
+        summary:
+          "Tracker for manga volumes published in Brazil, with its own catalog and each user's collection and reading progress; Spring Boot API with Google sign-in, sessions with rotating refresh tokens and tests with Testcontainers.",
+      },
       shoppingCart: {
         summary:
           "Shopping cart management microservice with MongoDB and Redis caching.",
-      },
-      quickEvent: {
-        summary:
-          "REST API for managing events, following Clean Architecture and SOLID principles.",
       },
       mnemo: {
         summary:
           "Desktop app to organize and watch a local video library, browsing the real folder structure, with progress, tags and thumbnails.",
       },
-      medicalClinic: {
-        name: "Medical Clinic API",
-        summary:
-          "REST API for managing a medical clinic, developed with Spring Boot and MySQL.",
-      },
-      chatbot: {
-        summary:
-          "A Spring Boot application that implements an AI-powered customer service chatbot.",
-      },
       habits: {
         name: "Habits Tracker",
         summary:
           "Full-stack application for monitoring and maintaining daily habits, available for web and mobile.",
+      },
+      budgetStt: {
+        summary:
+          "Spring Boot expense-tracking API that accepts text and Portuguese speech: an assistant built with Spring AI and OpenAI transcribes the audio, records the expenses and replies with speech.",
+      },
+      poseMeme: {
+        summary:
+          "Recognizes poses from the webcam in real time on a regular CPU and shows the matching meme, using an MLP classifier and CLIP to match memes to poses without training.",
       },
     },
   },

@@ -88,34 +88,34 @@ export const pt: Dictionary = {
   projects: {
     title: "Projetos",
     intro:
-      "Uma seleção de projetos pessoais — em sua maioria serviços back-end, além de alguns produtos completos.",
+      "Uma seleção de projetos pessoais, de APIs back-end a produtos completos para web, mobile e desktop.",
     repo: "Repositório",
+    privateRepo: "Repositório privado",
     items: {
+      estante: {
+        summary:
+          "Tracker de volumes de mangá publicados no Brasil, com catálogo próprio, coleção e leitura do usuário; API em Spring Boot com login pelo Google, sessão com refresh rotacionado e testes com Testcontainers.",
+      },
       shoppingCart: {
         summary:
           "Microsserviço de gerenciamento de carrinhos de compras com MongoDB e cache em Redis.",
-      },
-      quickEvent: {
-        summary:
-          "API REST para gerenciar eventos seguindo os princípios de Clean Architecture e SOLID.",
       },
       mnemo: {
         summary:
           "Aplicativo desktop para organizar e assistir uma biblioteca de vídeos local, navegando pela estrutura real de pastas, com progresso, tags e thumbnails.",
       },
-      medicalClinic: {
-        name: "API de Consultório Médico",
-        summary:
-          "API REST para gerenciamento de um consultório médico, desenvolvida com Spring Boot e MySQL.",
-      },
-      chatbot: {
-        summary:
-          "Aplicação Spring Boot que implementa um chatbot de atendimento ao cliente com inteligência artificial.",
-      },
       habits: {
         name: "Monitorador de Hábitos",
         summary:
           "Aplicativo full stack para monitorar e manter hábitos diários, disponível para web e mobile.",
+      },
+      budgetStt: {
+        summary:
+          "API de controle de despesas com Spring Boot que aceita texto e áudio em português: um assistente com Spring AI e OpenAI transcreve a fala, registra as despesas e responde em áudio.",
+      },
+      poseMeme: {
+        summary:
+          "Reconhece poses pela webcam em tempo real, em CPU comum, e mostra o meme correspondente, com um classificador MLP e memes associados às poses pelo CLIP, sem treino.",
       },
     },
   },
