@@ -91,10 +91,11 @@ export const pt: Dictionary = {
       "Uma seleção de projetos pessoais, de APIs back-end a produtos completos para web, mobile e desktop.",
     repo: "Repositório",
     privateRepo: "Repositório privado",
+    site: "Site",
     items: {
-      estante: {
+      lombada: {
         summary:
-          "Tracker de volumes de mangá publicados no Brasil, com catálogo próprio, coleção e leitura do usuário; API em Spring Boot com login pelo Google, sessão com refresh rotacionado e testes com Testcontainers.",
+          "Tracker de volumes de mangá publicados no Brasil, com catálogo próprio, coleção e leitura do usuário; API em Spring Boot com login pelo Google e testes com Testcontainers, e front-end em Next.js.",
       },
       shoppingCart: {
         summary:

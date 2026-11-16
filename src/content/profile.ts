@@ -84,9 +84,10 @@ export const experience = [
 
 export const projects = [
   {
-    id: "estante",
-    name: "Estante",
+    id: "lombada",
+    name: "Lombada",
     repo: null,
+    site: "https://lombada.app.br",
     stack: [
       "Java 25",
       "Spring Boot 4",
@@ -100,6 +101,13 @@ export const projects = [
       "Mockito",
       "Testcontainers",
       "OpenAPI",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Vitest",
+      "Playwright",
       "Docker",
       "Cloudflare R2",
       "GitHub Actions",
@@ -109,6 +117,7 @@ export const projects = [
     id: "mnemo",
     name: "Mnemo",
     repo: "https://github.com/Ranieeery/mnemo",
+    site: null,
     stack: [
       "Rust",
       "Tauri",
@@ -131,6 +140,7 @@ export const projects = [
     id: "habits",
     name: null,
     repo: "https://github.com/Ranieeery/Habits-tracker",
+    site: null,
     stack: [
       "TypeScript",
       "Hono",
@@ -157,6 +167,7 @@ export const projects = [
     id: "budgetStt",
     name: "spring-budget-stt",
     repo: "https://github.com/Ranieeery/spring-budget-stt",
+    site: null,
     stack: [
       "Java 25",
       "Spring Boot 4",
@@ -174,6 +185,7 @@ export const projects = [
     id: "poseMeme",
     name: "pose-to-meme",
     repo: "https://github.com/Ranieeery/pose-to-meme",
+    site: null,
     stack: [
       "Python",
       "MediaPipe",
@@ -190,6 +202,7 @@ export const projects = [
     id: "shoppingCart",
     name: "Shopping-cart-service",
     repo: "https://github.com/Ranieeery/shopping-cart-service",
+    site: null,
     stack: [
       "Java",
       "Spring Boot 3",
@@ -209,6 +222,8 @@ export const projects = [
   name: string | null;
   /** `null` for a private repository; the project is listed without a link. */
   repo: string | null;
+  /** Live site; when set, the project links here instead of the repository. */
+  site: string | null;
   stack: readonly string[];
 }[];
 

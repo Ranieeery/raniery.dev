@@ -49,6 +49,7 @@ export type Dictionary = {
     intro: string;
     repo: string;
     privateRepo: string;
+    site: string;
     items: Record<ProjectId, { name?: string; summary: string }>;
   };
   skills: { title: string; groups: Record<SkillGroupId, string> };
