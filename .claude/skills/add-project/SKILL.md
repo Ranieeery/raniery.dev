@@ -12,15 +12,20 @@ A project lives in two layers:
    {
      id: "camelCaseId",            // also the dictionary key
      name: "Proper Name",          // or null when the name is translated
-     repo: "https://github.com/Ranieeery/<repo>",
-     stack: ["Java", "Spring Boot 3", ...],
+     repo: "https://github.com/Ranieeery/<repo>", // or null if private
+     site: "https://example.com",  // or null
+     caseStudy: "slug",            // or null (when set, add src/content/case-studies/<slug>/{pt,en}.ts and register it in index.ts)
+     preview: { light, dark },     // static imports from src/assets/, or null
+     stack: ["Java", "Spring Boot 4", ...], // keep to 5–7 core technologies
    }
    ```
-   Array order is display order (numbered 01, 02, …).
+   Array order is display order (projects with `caseStudy` and `preview` render
+   featured above the numbered list).
 2. `src/i18n/dictionaries/pt.ts` and `en.ts` → `projects.items.<id>`:
    ```ts
-   camelCaseId: { summary: "..." },               // name from profile.ts
-   camelCaseId: { name: "...", summary: "..." },  // when name is null
+   camelCaseId: { summary: "..." },                          // name from profile.ts
+   camelCaseId: { name: "...", summary: "..." },             // when name is null
+   camelCaseId: { summary: "...", previewAlt: "..." },       // when preview is set
    ```
 
 `ProjectId` is derived from `profile.ts`, so after step 1 the build fails until
@@ -31,7 +36,8 @@ both dictionaries have the entry. That is the check; don't loosen the types.
 - Get the real data: read the repo's README (`gh repo view Ranieeery/<repo>`
   or the GitHub page) for the stack and a one-sentence summary. Don't invent
   technologies.
-- If the project is in a CV, the CV's wording wins (see the `cv-sync` skill).
+- If a CV describes the project differently, ask the owner which is right.
+- For a case study page, use the `add-case-study` skill.
 - Summary: one sentence, what it does and the notable tech, same meaning in
   both languages. Follow the wording rules in `CLAUDE.md` ("Go", "Back-end"
   vs "Backend", …).

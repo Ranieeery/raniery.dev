@@ -3,10 +3,11 @@ name: ship
 description: Prepare the working tree for the owner to commit - pick the Conventional Commit type, bump the version with npm version, and write the commit message. Use when asked for a "commit message", to "bump the version" or to "prepare the release".
 ---
 
-# Ship (prepare, never commit)
+# Ship (prepare the commit)
 
-The owner reviews and commits. Never run `git commit`, `git push`, create
-branches or merge PRs, unless the user explicitly asks for that one action.
+Stop at the commit message unless the user asked to commit or push. Those
+commands always prompt the owner (`permissions.ask`), and that prompt is the
+approval for that one action. Never merge PRs.
 
 ## Steps
 

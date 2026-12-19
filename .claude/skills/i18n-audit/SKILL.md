@@ -14,10 +14,10 @@ Fix only if the user asks.
    look for JSX text nodes, `aria-label`, `alt`, `title` and `placeholder`
    values that are string literals. Allowed: brand/proper names coming from
    `profile.ts`, punctuation and separators (`—`, `·`).
-2. **Language drift.** Compare `pt.ts` and `en.ts` key by key: same keys, same
-   array lengths (`paragraphs`, `facts`, `highlights`, `certificates`,
-   `languages`), and the same meaning. Flag a sentence in one language that
-   has no counterpart in the other.
+2. **Language drift.** Keys and list lengths are enforced by the types, so
+   compare meaning only, in the dictionaries and in
+   `src/content/case-studies/*/`: same order, same labels, and no sentence in
+   one language without a counterpart in the other.
 3. **Duplicated content.** Facts repeated in both dictionaries that belong in
    `profile.ts` (dates, URLs, stack names, institution names, identical
    proper names). Strings repeated across sections that belong in `common`.

@@ -34,7 +34,8 @@ Then start the server in the background (`npm run start`) and wait until
 
 ## 3. Lighthouse (≥ 90 in every category)
 
-Four runs: `/pt` and `/en`, each on mobile and desktop.
+Run for `/pt`, `/en`, and any added/changed case study routes (e.g.
+`/pt/projects/lombada`, `/en/projects/lombada`), each on mobile and desktop.
 
 ```bash
 npx lighthouse http://localhost:3000/pt --quiet --chrome-flags="--headless" \

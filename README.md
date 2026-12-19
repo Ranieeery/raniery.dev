@@ -26,11 +26,16 @@ npm run dev
 
 ## Editing content
 
-- **Text:** `src/i18n/dictionaries/pt.ts` and `en.ts`, which must have the same
-  keys.
-- **Shared data** (dates, links, tech stacks): `src/content/profile.ts`.
+- **Text:** `src/i18n/dictionaries/pt.ts` and `en.ts`. `pt` is the reference;
+  the build fails if `en` has different keys or list lengths.
+- **Shared data** (dates, links, tech stacks, previews): `src/content/profile.ts`.
+- **Case studies:** `src/content/case-studies/<slug>/` (routed under
+  `/[lang]/projects/[slug]`).
+- **Screenshots:** `src/assets/` (statically imported for automatic cache
+  busting).
 - **Resumes:** `public/cv/`.
-- **Colors:** `src/app/globals.css`, mirrored in `src/lib/theme-colors.ts`.
+- **Design & tokens:** `DESIGN.md`, `src/app/globals.css`, and
+  `src/lib/theme-colors.ts`.
 
 ## Contributing
 
