@@ -143,7 +143,8 @@ export const en: Dictionary = {
       devops: "DevOps / Cloud",
       messaging: "Messaging",
       frontend: "Frontend",
-      tools: "Tools",
+      tools: "Tools & Observability",
+      ai: "AI / ML",
     },
   },
   education: {
@@ -159,10 +160,7 @@ export const en: Dictionary = {
       technical: { degree: "Technical Degree in Electro-electronics" },
     },
     certificatesTitle: "Certificates",
-    certificates: [
-      "Full Stack Web Development — Curso.dev",
-      "Stellantis Education Award",
-    ],
+    certificates: ["Full Stack Web Development — Curso.dev"],
     languagesTitle: "Languages",
     languages: [
       { name: "Portuguese", level: "Native" },

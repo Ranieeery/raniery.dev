@@ -163,7 +163,7 @@ export type CaseStudySlug = (typeof caseStudySlugs)[number];
 export const skills = [
   {
     id: "languages",
-    items: ["Java", "Go", "JavaScript", "TypeScript", "Python", "SQL", "Shell"],
+    items: ["Java", "Go", "TypeScript", "JavaScript", "Python", "SQL", "Shell"],
   },
   {
     id: "backend",
@@ -173,32 +173,25 @@ export const skills = [
       "Spring Webflux",
       "Spring Security (JWT)",
       "Hibernate",
+      "gRPC",
+      "OpenAPI / Swagger",
       "Node.js",
     ],
   },
   {
     id: "databases",
-    items: [
-      "PostgreSQL",
-      "MySQL",
-      "Oracle",
-      "SQLite",
-      "H2",
-      "MongoDB",
-      "Redis",
-    ],
+    items: ["PostgreSQL", "MySQL", "Oracle", "SQLite", "MongoDB", "Redis"],
   },
   {
     id: "devops",
     items: [
       "Docker",
       "Kubernetes",
+      "Helm",
       "Kong (API Gateway)",
-      "Git",
       "GitHub Actions",
-      "GitLab",
+      "GitLab CI/CD",
       "Maven",
-      "CI/CD",
       "GCP",
       "AWS",
     ],
@@ -206,7 +199,7 @@ export const skills = [
   { id: "messaging", items: ["RabbitMQ", "Apache Kafka"] },
   {
     id: "frontend",
-    items: ["Next.js", "React", "AngularJS", "Tailwind CSS", "Bootstrap"],
+    items: ["Next.js", "React", "Tailwind CSS"],
   },
   {
     id: "tools",
@@ -214,14 +207,19 @@ export const skills = [
       "JUnit",
       "Mockito",
       "Testcontainers",
+      "Vitest",
+      "Playwright",
       "Flyway",
       "Liquibase",
-      "Swagger",
-      "Jest",
-      "Linux",
+      "OpenTelemetry",
       "Grafana",
       "Elastic",
+      "Linux",
     ],
+  },
+  {
+    id: "ai",
+    items: ["LLMs", "MediaPipe", "scikit-learn", "CLIP", "Claude Code"],
   },
 ] as const satisfies readonly { id: string; items: readonly string[] }[];
 
@@ -259,12 +257,7 @@ export const education = [
 export const certificates = [
   "Oracle Cloud Infrastructure Foundations Associate (1Z0-1085-25)",
   "AWS Academy Cloud Architecting",
-  "AWS Academy Cloud Foundations",
-  "Oracle Next Education F2 T4 Back-end",
-  "Formação Python, Data Science no OCI e Oracle Analytics",
-  "EF SET English Certificate (B2 Upper Intermediate)",
-  "Java Foundations",
-  "ChatGPT Prompt Engineering for Developers",
+  "Claude Partner Badge — Claude Code",
 ] as const;
 
 export type ExperienceId = (typeof experience)[number]["id"];
