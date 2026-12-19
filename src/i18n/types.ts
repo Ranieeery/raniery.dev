@@ -5,7 +5,16 @@ import type {
   SkillGroupId,
 } from "@/content/profile";
 
-/** Shape every locale dictionary must implement; `pt` and `en` are typed against it. */
+/**
+ * Copy with exactly the keys and list lengths of `T`, with any text. `pt` is
+ * the reference; the other languages are typed as `SameShape<typeof pt>`, so an
+ * item added to a list in one language only fails the build.
+ */
+export type SameShape<T> = T extends string
+  ? string
+  : { readonly [K in keyof T]: SameShape<T[K]> };
+
+/** Shape the reference dictionary (`pt`) must implement. */
 export type Dictionary = {
   meta: { title: string; description: string; ogAlt: string };
   a11y: {
@@ -34,14 +43,19 @@ export type Dictionary = {
   };
   about: {
     title: string;
-    paragraphs: string[];
-    facts: { label: string; value: string }[];
+    paragraphs: readonly string[];
+    facts: readonly { label: string; value: string }[];
   };
   experience: {
     title: string;
     items: Record<
       ExperienceId,
-      { role: string; company: string; location: string; highlights: string[] }
+      {
+        role: string;
+        company: string;
+        location: string;
+        highlights: readonly string[];
+      }
     >;
   };
   projects: {
@@ -85,9 +99,9 @@ export type Dictionary = {
     formerly: string;
     items: Record<EducationId, { degree: string }>;
     certificatesTitle: string;
-    certificates: string[];
+    certificates: readonly string[];
     languagesTitle: string;
-    languages: { name: string; level: string }[];
+    languages: readonly { name: string; level: string }[];
   };
   contact: {
     title: string;
@@ -95,7 +109,8 @@ export type Dictionary = {
     emailLabel: string;
     copyEmail: string;
     copied: string;
-    details: { label: string; value: string }[];
+    details: readonly { label: string; value: string }[];
   };
+  notFound: { title: string; lead: string; backHome: string };
   footer: { note: string; sourceCode: string };
 };

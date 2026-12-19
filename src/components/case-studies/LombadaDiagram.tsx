@@ -1,4 +1,4 @@
-import type { CaseStudyCopy } from "@/content/case-studies/lombada";
+import type { CaseStudyCopy } from "@/content/case-studies/types";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { DiagramViewer } from "./DiagramViewer";
 

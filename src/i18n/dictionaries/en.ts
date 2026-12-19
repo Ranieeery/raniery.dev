@@ -1,6 +1,7 @@
-import type { Dictionary } from "../types";
+import type { SameShape } from "../types";
+import type { pt } from "./pt";
 
-export const en: Dictionary = {
+export const en: SameShape<typeof pt> = {
   meta: {
     title: "Raniery Goulart — Backend Software Engineer",
     description:
@@ -181,10 +182,15 @@ export const en: Dictionary = {
     copyEmail: "Copy email",
     copied: "Copied",
     details: [
-      { label: "Focus", value: "Backend & AI engineering" },
+      { label: "Interests", value: "Backend & AI engineering" },
       { label: "Work model", value: "Remote · Brazil & international" },
       { label: "Timezone", value: "UTC−3" },
     ],
+  },
+  notFound: {
+    title: "Page not found",
+    lead: "The address may have changed or never existed.",
+    backHome: "Go to the home page",
   },
   footer: { note: "Built with Next.js.", sourceCode: "Source code" },
 };

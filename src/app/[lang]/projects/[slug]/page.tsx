@@ -7,7 +7,7 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { TechList } from "@/components/ui/TechList";
-import { getCaseStudy, isCaseStudySlug } from "@/content/case-studies/lombada";
+import { getCaseStudy, isCaseStudySlug } from "@/content/case-studies";
 import { caseStudySlugs, projects } from "@/content/profile";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";

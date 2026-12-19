@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -8,25 +7,11 @@ import { Header } from "@/components/layout/Header";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { fontVariables } from "@/lib/fonts";
 import { buildMetadata } from "@/lib/seo";
 import { themeColors } from "@/lib/theme-colors";
 import { themeScript } from "@/lib/theme-script";
 import "../globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  preload: false,
-});
 
 export const dynamicParams = false;
 
@@ -68,7 +53,7 @@ export default async function RootLayout({
     <html
       lang={htmlLang[lang]}
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jetbrains.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <head>

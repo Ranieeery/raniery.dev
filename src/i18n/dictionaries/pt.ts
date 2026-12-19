@@ -1,6 +1,7 @@
 import type { Dictionary } from "../types";
 
-export const pt: Dictionary = {
+/** Reference copy: the other languages are typed against its exact shape. */
+export const pt = {
   meta: {
     title: "Raniery Goulart — Engenheiro de Software Back-end",
     description:
@@ -185,5 +186,10 @@ export const pt: Dictionary = {
       { label: "Fuso", value: "UTC−3" },
     ],
   },
+  notFound: {
+    title: "Página não encontrada",
+    lead: "O endereço pode ter mudado ou nunca ter existido.",
+    backHome: "Ir para a página inicial",
+  },
   footer: { note: "Feito com Next.js.", sourceCode: "Código-fonte" },
-};
+} as const satisfies Dictionary;
