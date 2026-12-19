@@ -39,7 +39,7 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
               <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
                 <Link
                   href={caseHref}
-                  className="link-underline transition-colors duration-200 hover:text-accent-text"
+                  className="link-underline hit-area transition-colors duration-200 hover:text-accent-text"
                 >
                   {name}
                 </Link>
@@ -66,9 +66,9 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
                   <ExternalLink
                     href={project.site}
                     newTabHint={dict.a11y.opensInNewTab}
-                    className="link-underline inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-fg"
+                    className="inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-fg"
                   >
-                    {t.site}
+                    <span className="link-underline">{t.site}</span>
                     <Icon name="arrowUpRight" size={13} />
                   </ExternalLink>
                 )}
@@ -167,9 +167,9 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
                     <ExternalLink
                       href={project.repo}
                       newTabHint={dict.a11y.opensInNewTab}
-                      className="link-underline relative z-10 -my-2.5 inline-flex min-h-11 items-center gap-1 py-2.5 transition-colors duration-200 hover:text-accent-text"
+                      className="relative z-10 -my-2.5 inline-flex min-h-11 items-center gap-1 py-2.5 transition-colors duration-200 hover:text-accent-text"
                     >
-                      {t.repo}
+                      <span className="link-underline">{t.repo}</span>
                       <Icon name="arrowUpRight" size={12} />
                     </ExternalLink>
                   )}

@@ -46,7 +46,7 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
                     <ExternalLink
                       href={job.site}
                       newTabHint={dict.a11y.opensInNewTab}
-                      className="link-underline inline-flex items-center gap-1 font-medium text-fg transition-colors duration-200 hover:text-accent-text"
+                      className="link-underline hit-area inline-flex items-center gap-1 font-medium text-fg transition-colors duration-200 hover:text-accent-text"
                     >
                       {copy.company}
                       <Icon

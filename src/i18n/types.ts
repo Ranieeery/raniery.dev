@@ -83,6 +83,10 @@ export type Dictionary = {
     nextLead: string;
     diagram: {
       controlsLabel: string;
+      panUp: string;
+      panDown: string;
+      panLeft: string;
+      panRight: string;
       zoomIn: string;
       zoomOut: string;
       resetZoom: string;
@@ -109,6 +113,7 @@ export type Dictionary = {
     emailLabel: string;
     copyEmail: string;
     copied: string;
+    copyFailed: string;
     details: readonly { label: string; value: string }[];
   };
   notFound: { title: string; lead: string; backHome: string };

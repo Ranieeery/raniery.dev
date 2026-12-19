@@ -17,7 +17,7 @@ export function Header({ locale, dict }: HeaderProps) {
   const otherLocale = locales.find((l) => l !== locale) ?? locale;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg print:hidden">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link
           href={`/${locale}`}

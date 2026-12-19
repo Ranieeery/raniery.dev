@@ -24,16 +24,16 @@ export function Footer({ dict }: FooterProps) {
             <ExternalLink
               href={profile.repo}
               newTabHint={dict.a11y.opensInNewTab}
-              className="link-underline inline-flex items-center gap-1 text-muted transition-colors duration-200 hover:text-fg"
+              className="inline-flex min-h-11 items-center gap-1 text-muted transition-colors duration-200 hover:text-fg"
             >
-              {dict.footer.sourceCode}
+              <span className="link-underline">{dict.footer.sourceCode}</span>
               <Icon name="arrowUpRight" size={14} />
             </ExternalLink>
           </p>
         </div>
         <a
           href="#top"
-          className="inline-flex items-center gap-2 self-start transition-colors duration-200 hover:text-fg sm:self-auto"
+          className="inline-flex min-h-11 items-center gap-2 self-start transition-colors duration-200 hover:text-fg sm:self-auto print:hidden"
         >
           {dict.a11y.backToTop}
           <Icon name="arrowUp" size={16} />

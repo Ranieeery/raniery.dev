@@ -26,7 +26,7 @@ export function LombadaDiagram({
     <DiagramViewer
       caption={caption}
       modalTitle={title}
-      aspectClassName="aspect-[360/720] md:aspect-[1200/500]"
+      aspectClassName="aspect-[360/720] md:aspect-[1200/500] print:aspect-[1200/500]"
       labels={controls}
       expandedContent={
         <>
@@ -71,7 +71,7 @@ function DesktopDiagram({ ariaLabel, labels, idPrefix }: VariantProps) {
       viewBox="0 0 1200 500"
       role="img"
       aria-label={ariaLabel}
-      className="hidden h-auto w-full md:block"
+      className="hidden h-auto w-full md:block print:block"
     >
       <defs>
         <marker
@@ -256,7 +256,7 @@ function MobileDiagram({ ariaLabel, labels, idPrefix }: VariantProps) {
       viewBox="0 0 360 720"
       role="img"
       aria-label={ariaLabel}
-      className="block h-auto w-full md:hidden"
+      className="block h-auto w-full md:hidden print:hidden"
     >
       <defs>
         <marker

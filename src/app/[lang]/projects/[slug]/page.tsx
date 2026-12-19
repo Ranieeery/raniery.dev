@@ -68,10 +68,10 @@ export default async function ProjectCaseStudyPage({
           <header className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 md:pt-20 md:pb-24">
             <Link
               href={`/${lang}#projects`}
-              className="link-underline inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-muted transition-colors duration-200 hover:text-fg"
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-muted transition-colors duration-200 hover:text-fg"
             >
               <Icon name="arrowLeft" size={14} />
-              {t.backToProjects}
+              <span className="link-underline">{t.backToProjects}</span>
             </Link>
 
             <div className="hero-enter mt-8">

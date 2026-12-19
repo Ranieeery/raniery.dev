@@ -21,7 +21,7 @@ export function Contact({ locale, dict, index }: ContactProps) {
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
             href={`mailto:${profile.email}`}
-            className="group inline-flex max-w-full items-center gap-3 text-[clamp(1.5rem,5vw,3.25rem)] leading-tight font-semibold tracking-tight break-all transition-colors duration-200 hover:text-accent-text"
+            className="group inline-flex min-h-11 max-w-full items-center gap-3 text-[clamp(1.5rem,5vw,3.25rem)] leading-tight font-semibold tracking-tight break-all transition-colors duration-200 hover:text-accent-text"
           >
             <span className="link-underline">{profile.email}</span>
             <Icon
@@ -34,8 +34,11 @@ export function Contact({ locale, dict, index }: ContactProps) {
 
           <CopyEmailButton
             email={profile.email}
-            label={t.copyEmail}
-            copiedLabel={t.copied}
+            labels={{
+              copy: t.copyEmail,
+              copied: t.copied,
+              failed: t.copyFailed,
+            }}
           />
         </div>
       </div>

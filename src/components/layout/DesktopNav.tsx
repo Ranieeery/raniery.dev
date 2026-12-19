@@ -26,9 +26,11 @@ export function DesktopNav({ locale, items, label }: DesktopNavProps) {
             <Link
               href={isHome ? `#${item.id}` : `/${locale}#${item.id}`}
               aria-current={active === item.id ? "location" : undefined}
-              className="link-underline nav-link py-1 transition-colors duration-200 hover:text-fg aria-[current]:text-fg"
+              className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-fg aria-[current]:text-fg"
             >
-              {item.label}
+              <span className="link-underline nav-label py-1">
+                {item.label}
+              </span>
             </Link>
           </li>
         ))}

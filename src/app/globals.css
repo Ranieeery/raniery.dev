@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Print always uses the light theme. */
+@custom-variant dark {
+  @media screen {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
 
 /*
  * Palette carried over from the previous site (hue 245). Two values were
@@ -27,22 +34,24 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --bg: hsl(var(--hue) 28% 12%);
-  --surface: hsl(var(--hue) 29% 16%);
-  --surface-hover: hsl(var(--hue) 27% 17%);
-  --fg: hsl(var(--hue) 8% 95%);
-  --fg-muted: hsl(var(--hue) 8% 75%);
-  --fg-subtle: hsl(var(--hue) 8% 64%);
-  --border: hsl(var(--hue) 16% 23%);
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: hsl(var(--hue) 28% 12%);
+    --surface: hsl(var(--hue) 29% 16%);
+    --surface-hover: hsl(var(--hue) 27% 17%);
+    --fg: hsl(var(--hue) 8% 95%);
+    --fg-muted: hsl(var(--hue) 8% 75%);
+    --fg-subtle: hsl(var(--hue) 8% 64%);
+    --border: hsl(var(--hue) 16% 23%);
 
-  --accent: hsl(var(--hue) 85% 76%);
-  --accent-strong: hsl(var(--hue) 92% 85%);
-  --accent-soft: hsl(var(--hue) 40% 30%);
-  --accent-text: hsl(var(--hue) 85% 78%);
-  --on-accent: hsl(var(--hue) 28% 12%);
+    --accent: hsl(var(--hue) 85% 76%);
+    --accent-strong: hsl(var(--hue) 92% 85%);
+    --accent-soft: hsl(var(--hue) 40% 30%);
+    --accent-text: hsl(var(--hue) 85% 78%);
+    --on-accent: hsl(var(--hue) 28% 12%);
 
-  color-scheme: dark;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -121,14 +130,28 @@
   }
 
   .link-underline:hover,
-  .link-underline:focus-visible {
+  .link-underline:focus-visible,
+  :is(a, button):is(:hover, :focus-visible) > .link-underline {
     background-size: 100% 1px;
   }
 
   /* Scroll-spy state: a persistent accent underline under the current section. */
-  .nav-link[aria-current] {
+  [aria-current] > .nav-label {
     background-image: linear-gradient(var(--accent), var(--accent));
     background-size: 100% 1px;
+  }
+
+  /* Extends a text link's touch target to 44px without moving the layout. */
+  .hit-area {
+    position: relative;
+  }
+
+  .hit-area::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 2.75rem;
+    transform: translateY(-50%);
   }
 
   /* En dash marker for highlight lists. */
@@ -190,8 +213,11 @@
   }
 }
 
-/* Scroll reveal. Content stays visible without JS or with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
+/*
+ * Scroll reveal. Content stays visible without JS, with reduced motion, and in
+ * print, where sections not scrolled to yet would otherwise come out blank.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
     transform: translateY(12px);
@@ -229,6 +255,27 @@
   .diagram-flow {
     animation: diagram-flow 1.8s linear infinite;
   }
+}
+
+@media print {
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .dash-list > li,
+  figure {
+    break-inside: avoid;
+  }
+
+  section {
+    padding-block: 2rem !important;
+  }
+}
+
+/* The page behind an open modal doesn't scroll. */
+html:has(dialog:modal) {
+  overflow: hidden;
 }
 
 @keyframes diagram-flow {
