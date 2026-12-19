@@ -107,6 +107,11 @@
     border-radius: 2px;
   }
 
+  /* Tailwind 4 leaves buttons with the default cursor. */
+  button {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3 {

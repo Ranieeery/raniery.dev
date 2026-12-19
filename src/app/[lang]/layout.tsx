@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { CursorFollower } from "@/components/ui/CursorFollower";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -70,6 +71,7 @@ export default async function RootLayout({
         {children}
         <Footer dict={dict} />
         <RevealObserver />
+        <CursorFollower />
         <Analytics />
         <SpeedInsights />
       </body>

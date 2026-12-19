@@ -57,6 +57,11 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
 - **Always respect `prefers-reduced-motion`:** disable animations and hover
   transforms (`motion-safe:…`); continuous scroll indicators stay static under
   reduced motion.
+- **Cursor follower (`CursorFollower.tsx`):** a 20px `fg` ball trails the
+  native cursor, stretches with its speed, and shrinks away over links and
+  buttons, whose own hover state takes over. No glow or blend modes, and never hide
+  the native cursor. It is mouse only, off under reduced motion, and hidden
+  where dragging matters (`data-cursor-off`).
 - **Content stays visible without JavaScript:** `.js [data-reveal]` only hides
   elements when the inline script runs and motion is allowed.
 - **Stagger discipline:** items entering the viewport together may stagger with

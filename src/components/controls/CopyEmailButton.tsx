@@ -45,7 +45,7 @@ export function CopyEmailButton({ email, labels }: CopyEmailButtonProps) {
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-4 font-mono text-xs text-muted transition-[border-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:border-fg hover:text-fg print:hidden"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 font-mono text-xs text-muted transition-[border-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:border-fg hover:text-fg print:hidden"
       >
         <Icon
           name={icons[status]}

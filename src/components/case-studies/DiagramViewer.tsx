@@ -152,7 +152,7 @@ function ControlButton({
       aria-disabled={disabled}
       aria-label={label}
       title={label}
-      className={`inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-line bg-bg text-muted transition-colors hover:bg-surface-hover hover:text-fg aria-disabled:cursor-not-allowed aria-disabled:text-subtle/50 aria-disabled:hover:bg-bg ${className}`}
+      className={`inline-flex size-11 items-center justify-center rounded-md border border-line bg-bg text-muted transition-colors hover:bg-surface-hover hover:text-fg aria-disabled:cursor-not-allowed aria-disabled:text-subtle/50 aria-disabled:hover:bg-bg ${className}`}
     >
       <Icon name={icon} size={16} />
     </button>
@@ -264,6 +264,7 @@ export function DiagramViewer({
         <div
           ref={stageRef}
           {...handlers}
+          data-cursor-off
           className={`relative overflow-hidden px-2 pt-16 pb-4 sm:px-6 sm:pb-6 ${
             canDrag ? "touch-none" : "touch-pan-y"
           } ${
