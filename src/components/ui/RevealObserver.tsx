@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Marks `[data-reveal]` elements as revealed when they scroll into view.
@@ -8,6 +9,8 @@ import { useEffect } from "react";
  * user has not asked for reduced motion.
  */
 export function RevealObserver() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>(
       "[data-reveal]:not([data-revealed])"
@@ -32,7 +35,7 @@ export function RevealObserver() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

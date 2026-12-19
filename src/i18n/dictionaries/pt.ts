@@ -36,21 +36,21 @@ export const pt: Dictionary = {
     role: "Engenheiro de Software Back-end",
     headline:
       "Desenvolvo APIs e microsserviços em Go e Java, modernizando sistemas legados e integrando serviços.",
-    location: "Contagem, MG — Brasil",
+    location: "Brasil · Remoto (UTC−3)",
     current: "Atualmente na Engineering do Brasil",
     ctaContact: "Entrar em contato",
   },
   about: {
     title: "Sobre",
     paragraphs: [
-      "Engenheiro de software back-end especializado em Java e Go, com experiência consolidada em frameworks como Spring Boot, Hibernate, Spring Data JPA e Spring Security (JWT).",
-      "Tenho amplo conhecimento na construção e integração de APIs REST, bancos de dados relacionais e NoSQL e API Gateways com Kong. Também tenho noções de sistemas de mensageria (RabbitMQ, Apache Kafka) e experiência em documentação de APIs com OpenAPI e Swagger.",
-      "Aberto a novas oportunidades onde possa aplicar e expandir minhas competências, contribuindo com minha experiência em desenvolvimento de soluções robustas, escaláveis e eficientes.",
+      "Engenheiro de software back-end com mais de 3 anos de experiência em Java e Go, desenvolvendo e integrando microsserviços via REST, gRPC, SOAP e mensageria (RabbitMQ), com Kong como API Gateway em Kubernetes.",
+      "No dia a dia, desenvolvo microsserviços, uso observabilidade (Grafana, Kibana/Elastic) para investigar e corrigir bugs em testes e produção, e participo de plantões para aplicação de mudanças. Fora do trabalho, estudo System Design e IA generativa, e construo e mantenho projetos próprios em produção.",
+      "Aberto a posições remotas (Brasil ou exterior) de engenharia back-end onde eu possa lidar com grandes sistemas, arquitetura, performance e aplicações com IA.",
     ],
     facts: [
       { label: "Foco", value: "Back-end · Java · Go" },
-      { label: "Localização", value: "Contagem, MG" },
-      { label: "Formação", value: "Ciência da Computação" },
+      { label: "Experiência", value: "3+ anos" },
+      { label: "Localização", value: "Brasil · Remoto (UTC−3)" },
       { label: "Idiomas", value: "Português, Inglês" },
     ],
   },
@@ -58,21 +58,18 @@ export const pt: Dictionary = {
     title: "Experiência",
     items: {
       engineering: {
-        role: "Desenvolvedor de Software Junior",
+        role: "Desenvolvedor de Software",
         company: "Engineering do Brasil",
         location: "São Paulo, SP (Remoto)",
         highlights: [
-          "Desenvolvimento de APIs REST, orquestradores e middlewares de validação em Go, tanto para a criação de novos microsserviços quanto para a migração de serviços legados.",
-          "Migração de aplicações utilizando Kubernetes para orquestração de containers e Kong como API Gateway para gerenciamento e segurança do tráfego.",
-          "Implementação de templates e middlewares de validação em Go para estruturar e assegurar a consistência dos dados em requisições, aumentando a confiabilidade das comunicações entre sistemas.",
-          "Otimização da esteira de CI/CD através de containerização com Docker e da implementação de pipelines de deploy automatizados no GitLab, aumentando a velocidade e a confiabilidade das releases.",
-          "Integração de sistemas internos via gRPC, HTTP e mensageria, com dashboards no Grafana e Kibana/Elastic para monitoramento e observabilidade.",
-          "Sugestão de melhorias de processo e sistema, incluindo casos de uso de Inteligência Artificial Generativa, para uma das plataformas internas da empresa, posteriormente implementadas pelos responsáveis técnicos da plataforma.",
-          "Participação em escala de plantão para troubleshooting e resolução de incidentes em produção.",
+          "Desenvolvo APIs REST, orquestradores e middlewares em Go (REST, gRPC, SOAP/WSDL e RabbitMQ com Kong) para serviços em produção, incluindo fluxos com até 30 milhões de requisições/dia, e modernizei 22 serviços legados em UAT, corrigindo Dockerfiles, Helm charts, SDKs incompatíveis e migrando pipelines para o GitLab atual.",
+          "Reduzi o tempo de execução de um serviço em produção de 24,7s para 844ms (−96,6%) ao diagnosticar um gargalo O(n²) em entradas de ~22 mil linhas e reescrevê-lo em O(n), desbloqueando uma mudança que estourava timeout.",
+          "Apliquei mais de 40 mudanças em produção em janelas noturnas com zero rollbacks e atuo no plantão resolvendo incidentes dentro do SLA e sem escalações, isolando falhas em cascata com Kibana/Elastic e Grafana.",
+          "Rastreei erros 401 recorrentes em dev/QA via X-Kong-Request-Id até rotas mal configuradas no Kong; corrigi 5 rotas e publiquei um runbook para que outros engenheiros resolvam o problema de forma autônoma.",
         ],
       },
       empresa1: {
-        role: "Estágio em Desenvolvimento de Software",
+        role: "Desenvolvedor de Software (Estágio)",
         company: "Empresa 1",
         location: "Belo Horizonte, MG (Remoto)",
         highlights: [
@@ -80,7 +77,6 @@ export const pt: Dictionary = {
           "Criação e otimização de consultas SQL em bancos de dados relacionais, reduzindo o tempo de resposta em 30%.",
           "Implementação de APIs REST com Spring e Hibernate, integrando sistemas internos de maneira eficiente.",
           "Automação de builds com Maven e migrações de banco com Liquibase, assegurando um CI/CD consistente.",
-          "Atuação em squads ágeis (Scrum), contribuindo em sprints, refinamento de backlog e dailies, para entregas iterativas e alinhadas às demandas.",
         ],
       },
     },
@@ -92,32 +88,50 @@ export const pt: Dictionary = {
     repo: "Repositório",
     privateRepo: "Repositório privado",
     site: "Site",
+    caseStudy: "Estudo de caso",
     items: {
       lombada: {
         summary:
-          "Tracker de volumes de mangá publicados no Brasil, com catálogo próprio, coleção e leitura do usuário; API em Spring Boot com login pelo Google e testes com Testcontainers, e front-end em Next.js.",
+          "Catálogo e tracker de volumes de mangá publicados no Brasil, com contrato OpenAPI validado no CI, sessões em cookies com login Google, uploads pré-assinados no R2, PWA offline, ~300 arquivos de teste (Testcontainers e Playwright E2E) e observabilidade com OpenTelemetry e Sentry.",
       },
-      shoppingCart: {
+      soundCapsule: {
         summary:
-          "Microsserviço de gerenciamento de carrinhos de compras com MongoDB e cache em Redis.",
-      },
-      mnemo: {
-        summary:
-          "Aplicativo desktop para organizar e assistir uma biblioteca de vídeos local, navegando pela estrutura real de pastas, com progresso, tags e thumbnails.",
+          "Gera cards compartilháveis (1080×1920) de estatísticas do Last.fm direto no navegador, em 11 idiomas. Atingiu 1K+ visitantes únicos na primeira semana com <0,1% de erro em ~8K invocações serverless.",
       },
       habits: {
         name: "Monitorador de Hábitos",
         summary:
-          "Aplicativo full stack para monitorar e manter hábitos diários, disponível para web e mobile.",
+          "Monorepo full stack (PWA e Android offline-first com SQLite e sincronização por outbox) com API Hono em Cloudflare Workers/D1, contratos Zod/OpenAPI compartilhados, metas quantitativas e semanais, notificações push e ~90 arquivos de teste.",
       },
-      budgetStt: {
+      mnemo: {
         summary:
-          "API de controle de despesas com Spring Boot que aceita texto e áudio em português: um assistente com Spring AI e OpenAI transcreve a fala, registra as despesas e responde em áudio.",
+          "Aplicativo desktop para organizar e assistir bibliotecas locais de vídeo sem mover nem renomear arquivos, com player integrado, progresso e backups. 20 releases publicadas (v2.9.0) e 380+ testes em Rust e TypeScript.",
       },
       poseMeme: {
         summary:
-          "Reconhece poses pela webcam em tempo real, em CPU comum, e mostra o meme correspondente, com um classificador MLP e memes associados às poses pelo CLIP, sem treino.",
+          "Reconhece 12 poses pela webcam em tempo real (~29 FPS em CPU comum) e associa memes sem treino via CLIP. Atinge 92% de acurácia em sessões não vistas (avaliação leave-one-session-out) e conta com 436 testes unitários.",
       },
+    },
+  },
+  caseStudy: {
+    eyebrow: "Estudo de caso",
+    backToProjects: "Voltar aos projetos",
+    visitSite: "Visitar site",
+    contextLabel: "Problema",
+    decisionLabel: "Decisão",
+    tradeoffLabel: "Trade-off",
+    nextTitle: "Próximo passo",
+    nextLead:
+      "Quer conversar sobre arquitetura back-end ou ver outros projetos?",
+    diagram: {
+      controlsLabel: "Controles do diagrama",
+      zoomIn: "Aumentar zoom",
+      zoomOut: "Diminuir zoom",
+      resetZoom: "Resetar zoom e posição",
+      expand: "Expandir em tela cheia",
+      closeModal: "Fechar diagrama",
+      hint: "Ctrl + scroll ou botões para zoom · arraste para mover",
+      modalHint: "Scroll para zoom · arraste para mover · Esc para fechar",
     },
   },
   skills: {
@@ -135,6 +149,7 @@ export const pt: Dictionary = {
   education: {
     title: "Formação",
     inProgress: "em andamento",
+    formerly: "antigo",
     items: {
       postgrad: {
         degree: "Pós-graduação Lato Sensu em Engenharia de Software",

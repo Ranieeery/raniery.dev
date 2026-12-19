@@ -10,7 +10,7 @@ export const profile = {
   firstName: "Raniery",
   lastName: "Meireles Goulart",
   shortName: "Raniery Goulart",
-  email: "raniery2003@hotmail.com",
+  email: "hello@raniery.dev",
   /** Structured address for the Person JSON-LD; ISO 3166 country code. */
   address: { locality: "Contagem", region: "MG", country: "BR" },
   /** Short stack summary shown on the Open Graph image. */
@@ -36,6 +36,7 @@ export type Period = { start: string; end: string | null };
 export const experience = [
   {
     id: "engineering",
+    site: null,
     period: { start: "2025-03", end: null },
     stack: [
       "Go",
@@ -44,22 +45,23 @@ export const experience = [
       "Kong",
       "gRPC",
       "REST APIs",
-      "JSON",
+      "SOAP/WSDL",
+      "RabbitMQ",
       "Grafana",
       "Kibana/Elastic",
       "CI/CD",
       "GitLab",
       "Redis",
-      "Python",
+      "Helm",
       "Java",
       "Oracle",
       "GCP",
       "Linux",
-      "Scrum",
     ],
   },
   {
     id: "empresa1",
+    site: "https://www.empresa1.com.br/",
     period: { start: "2023-08", end: "2025-03" },
     stack: [
       "Java",
@@ -72,12 +74,12 @@ export const experience = [
       "Maven",
       "Liquibase",
       "Wildfly",
-      "Scrum",
       "C++",
     ],
   },
 ] as const satisfies readonly {
   id: string;
+  site: string | null;
   period: Period;
   stack: readonly string[];
 }[];
@@ -88,29 +90,39 @@ export const projects = [
     name: "Lombada",
     repo: null,
     site: "https://lombada.app.br",
+    caseStudy: "lombada",
     stack: [
       "Java 25",
       "Spring Boot 4",
-      "Spring Data JPA",
-      "Hibernate",
-      "Spring Security",
-      "OAuth 2.0",
       "PostgreSQL",
-      "Flyway",
-      "JUnit",
-      "Mockito",
-      "Testcontainers",
-      "OpenAPI",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Vitest",
-      "Playwright",
-      "Docker",
       "Cloudflare R2",
-      "GitHub Actions",
+      "OpenTelemetry",
+      "Testcontainers",
+      "Next.js",
+    ],
+  },
+  {
+    id: "soundCapsule",
+    name: "Sound Capsule",
+    repo: "https://github.com/Ranieeery/sound-capsule",
+    site: "https://sound-capsule-fm.vercel.app",
+    caseStudy: null,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vitest", "Vercel"],
+  },
+  {
+    id: "habits",
+    name: null,
+    repo: "https://github.com/Ranieeery/Habits-tracker",
+    site: null,
+    caseStudy: null,
+    stack: [
+      "TypeScript",
+      "Hono",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "React",
+      "React Native",
+      "SQLite",
     ],
   },
   {
@@ -118,103 +130,16 @@ export const projects = [
     name: "Mnemo",
     repo: "https://github.com/Ranieeery/mnemo",
     site: null,
-    stack: [
-      "Rust",
-      "Tauri",
-      "TypeScript",
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Radix UI",
-      "TanStack Router",
-      "TanStack Query",
-      "Zustand",
-      "Vitest",
-      "SQLite",
-      "Biome",
-      "ffmpeg",
-      "ffprobe",
-    ],
-  },
-  {
-    id: "habits",
-    name: null,
-    repo: "https://github.com/Ranieeery/Habits-tracker",
-    site: null,
-    stack: [
-      "TypeScript",
-      "Hono",
-      "Cloudflare Workers",
-      "Cloudflare D1",
-      "Drizzle ORM",
-      "Better Auth",
-      "Zod",
-      "OpenAPI",
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "TanStack Query",
-      "PWA",
-      "React Native",
-      "Expo",
-      "NativeWind",
-      "SQLite",
-      "Turborepo",
-      "GitHub Actions",
-    ],
-  },
-  {
-    id: "budgetStt",
-    name: "spring-budget-stt",
-    repo: "https://github.com/Ranieeery/spring-budget-stt",
-    site: null,
-    stack: [
-      "Java 25",
-      "Spring Boot 4",
-      "Spring Data JPA",
-      "Spring AI",
-      "OpenAI API",
-      "Whisper",
-      "MySQL",
-      "Docker Compose",
-      "Lombok",
-      "Gradle",
-    ],
+    caseStudy: null,
+    stack: ["Rust", "Tauri", "TypeScript", "React", "SQLite", "ffmpeg"],
   },
   {
     id: "poseMeme",
     name: "pose-to-meme",
     repo: "https://github.com/Ranieeery/pose-to-meme",
     site: null,
-    stack: [
-      "Python",
-      "MediaPipe",
-      "OpenCV",
-      "scikit-learn",
-      "sentence-transformers",
-      "CLIP",
-      "NumPy",
-      "pytest",
-      "GitHub Actions",
-    ],
-  },
-  {
-    id: "shoppingCart",
-    name: "Shopping-cart-service",
-    repo: "https://github.com/Ranieeery/shopping-cart-service",
-    site: null,
-    stack: [
-      "Java",
-      "Spring Boot 3",
-      "Spring Data",
-      "Hibernate",
-      "MongoDB",
-      "Redis",
-      "OpenFeign",
-      "Lombok",
-      "Docker",
-      "Swagger",
-    ],
+    caseStudy: null,
+    stack: ["Python", "MediaPipe", "OpenCV", "scikit-learn", "CLIP", "pytest"],
   },
 ] as const satisfies readonly {
   id: string;
@@ -224,8 +149,16 @@ export const projects = [
   repo: string | null;
   /** Live site; when set, the project links here instead of the repository. */
   site: string | null;
+  /** Case study slug under `/[lang]/projects/[slug]`, or `null` when none exists. */
+  caseStudy: string | null;
   stack: readonly string[];
 }[];
+
+export const caseStudySlugs = projects
+  .map((project) => project.caseStudy)
+  .filter((slug): slug is NonNullable<typeof slug> => slug !== null);
+
+export type CaseStudySlug = (typeof caseStudySlugs)[number];
 
 export const skills = [
   {
@@ -296,24 +229,28 @@ export const education = [
   {
     id: "postgrad",
     institution: "Uniamérica Descomplica",
+    formerName: null,
     period: { start: "2026-03", end: "2027-03" },
     inProgress: true,
   },
   {
     id: "bachelor",
     institution: "Uniamérica Descomplica",
+    formerName: null,
     period: { start: "2023-01", end: "2026-03" },
     inProgress: false,
   },
   {
     id: "technical",
-    institution: "CEFET-MG",
+    institution: "Universidade Federal de Ciência e Inovação de Minas Gerais",
+    formerName: "CEFET-MG",
     period: { start: "2018-02", end: "2021-03" },
     inProgress: false,
   },
 ] as const satisfies readonly {
   id: string;
   institution: string;
+  formerName: string | null;
   period: Period;
   inProgress: boolean;
 }[];

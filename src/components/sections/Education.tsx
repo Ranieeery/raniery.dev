@@ -30,6 +30,7 @@ export function Education({ locale, dict, index }: EducationProps) {
               </h3>
               <p className="mt-1 text-muted">
                 {entry.institution}
+                {entry.formerName && ` (${t.formerly} ${entry.formerName})`}
                 {entry.inProgress && (
                   <span className="ml-2 font-mono text-xs text-accent-text">
                     {t.inProgress}

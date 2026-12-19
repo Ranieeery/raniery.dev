@@ -1,3 +1,5 @@
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { TechList } from "@/components/ui/TechList";
 import { experience } from "@/content/profile";
@@ -31,7 +33,22 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
                   {copy.role}
                 </h3>
                 <p className="mt-1 text-muted">
-                  <span className="font-medium text-fg">{copy.company}</span>
+                  {job.site ? (
+                    <ExternalLink
+                      href={job.site}
+                      newTabHint={dict.a11y.opensInNewTab}
+                      className="link-underline inline-flex items-center gap-1 font-medium text-fg transition-colors duration-200 hover:text-accent-text"
+                    >
+                      {copy.company}
+                      <Icon
+                        name="arrowUpRight"
+                        size={14}
+                        className="text-subtle"
+                      />
+                    </ExternalLink>
+                  ) : (
+                    <span className="font-medium text-fg">{copy.company}</span>
+                  )}
                   <span aria-hidden> · </span>
                   <span className="sr-only">, </span>
                   {copy.location}

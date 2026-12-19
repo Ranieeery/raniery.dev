@@ -50,12 +50,34 @@ export type Dictionary = {
     repo: string;
     privateRepo: string;
     site: string;
+    caseStudy: string;
     items: Record<ProjectId, { name?: string; summary: string }>;
+  };
+  caseStudy: {
+    eyebrow: string;
+    backToProjects: string;
+    visitSite: string;
+    contextLabel: string;
+    decisionLabel: string;
+    tradeoffLabel: string;
+    nextTitle: string;
+    nextLead: string;
+    diagram: {
+      controlsLabel: string;
+      zoomIn: string;
+      zoomOut: string;
+      resetZoom: string;
+      expand: string;
+      closeModal: string;
+      hint: string;
+      modalHint: string;
+    };
   };
   skills: { title: string; groups: Record<SkillGroupId, string> };
   education: {
     title: string;
     inProgress: string;
+    formerly: string;
     items: Record<EducationId, { degree: string }>;
     certificatesTitle: string;
     certificates: string[];

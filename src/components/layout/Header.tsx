@@ -27,7 +27,11 @@ export function Header({ locale, dict }: HeaderProps) {
         </Link>
 
         <div className="flex items-center gap-1">
-          <DesktopNav items={items} label={dict.a11y.primaryNav} />
+          <DesktopNav
+            locale={locale}
+            items={items}
+            label={dict.a11y.primaryNav}
+          />
 
           <LanguageSwitcher
             target={otherLocale}
@@ -41,6 +45,7 @@ export function Header({ locale, dict }: HeaderProps) {
             }}
           />
           <MobileMenu
+            locale={locale}
             items={items}
             labels={{
               open: dict.a11y.openMenu,

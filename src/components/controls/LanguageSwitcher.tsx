@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import { htmlLang, LOCALE_STORAGE_KEY, type Locale } from "@/i18n/config";
 
 type LanguageSwitcherProps = {
@@ -10,15 +11,18 @@ type LanguageSwitcherProps = {
 };
 
 /**
- * Links to the same page in the other language, keeping the current #section,
- * and remembers the choice so `/` sends the visitor straight to it next time.
+ * Links to the same page in the other language, keeping the current path and
+ * #section, and remembers the choice so `/` sends the visitor straight to it
+ * next time.
  */
 export function LanguageSwitcher({
   target,
   short,
   label,
 }: LanguageSwitcherProps) {
-  const href = `/${target}`;
+  const pathname = usePathname();
+  const suffix = pathname.replace(/^\/[^/]+/, "");
+  const href = `/${target}${suffix}`;
 
   function switchLanguage(event: MouseEvent<HTMLAnchorElement>) {
     try {

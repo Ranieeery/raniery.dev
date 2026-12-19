@@ -1,25 +1,35 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Locale } from "@/i18n/config";
 import type { NavItem } from "./nav-items";
 import { useActiveSection } from "./use-active-section";
 
-type DesktopNavProps = { items: NavItem[]; label: string };
+type DesktopNavProps = { locale: Locale; items: NavItem[]; label: string };
 
-export function DesktopNav({ items, label }: DesktopNavProps) {
-  const active = useActiveSection(items.map((item) => item.id));
+export function DesktopNav({ locale, items, label }: DesktopNavProps) {
+  const pathname = usePathname();
+  const isHome = pathname === `/${locale}`;
+  const scrollActive = useActiveSection(items.map((item) => item.id));
+  const active = isHome
+    ? scrollActive
+    : pathname.startsWith(`/${locale}/projects/`)
+      ? "projects"
+      : null;
 
   return (
     <nav aria-label={label} className="hidden lg:block">
       <ul className="mr-3 flex items-center gap-7 text-sm text-muted">
         {items.map((item) => (
           <li key={item.id}>
-            <a
-              href={`#${item.id}`}
+            <Link
+              href={isHome ? `#${item.id}` : `/${locale}#${item.id}`}
               aria-current={active === item.id ? "location" : undefined}
               className="link-underline nav-link py-1 transition-colors duration-200 hover:text-fg aria-[current]:text-fg"
             >
               {item.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

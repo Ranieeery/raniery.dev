@@ -3,6 +3,9 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { buildMetadata } from "@/lib/seo";
@@ -70,14 +73,17 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-dvh">
+      <body id="top" className="min-h-dvh">
         <a
           href="#main"
           className="sr-only z-50 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           {dict.a11y.skipToContent}
         </a>
+        <Header locale={lang} dict={dict} />
         {children}
+        <Footer dict={dict} />
+        <RevealObserver />
         <Analytics />
         <SpeedInsights />
       </body>

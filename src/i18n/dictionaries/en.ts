@@ -35,22 +35,22 @@ export const en: Dictionary = {
   hero: {
     role: "Backend Software Engineer",
     headline:
-      "I build APIs and microservices in Go and Java, modernizing legacy systems and connecting services.",
-    location: "Contagem, MG — Brazil",
+      "I build APIs and microservices in Go and Java, modernizing legacy systems and integrating services.",
+    location: "Brazil · Remote (UTC−3)",
     current: "Currently at Engineering",
     ctaContact: "Get in touch",
   },
   about: {
     title: "About",
     paragraphs: [
-      "Backend software engineer specialized in Java and Go, with solid experience in frameworks such as Spring Boot, Hibernate, Spring Data JPA, and Spring Security (JWT).",
-      "I have extensive experience building and integrating REST APIs, relational and NoSQL databases, and API gateways with Kong. I also have a working knowledge of messaging systems (RabbitMQ, Apache Kafka) and experience documenting APIs with OpenAPI and Swagger.",
-      "Open to new opportunities where I can apply and expand my skills, contributing my experience in building robust, scalable, and efficient solutions.",
+      "Backend software engineer with 3+ years of experience in Java and Go, building and integrating microservices via REST, gRPC, SOAP, and messaging (RabbitMQ) with Kong API Gateway on Kubernetes.",
+      "Day to day, I build microservices, use observability (Grafana, Kibana/Elastic) to investigate and fix bugs in testing and production, and take part in on-call shifts for production changes. Outside work, I study system design and generative AI, and build and maintain personal projects in production.",
+      "Open to remote backend engineering roles (Brazil or international) where I can work on large-scale systems, architecture, performance, and AI applications.",
     ],
     facts: [
       { label: "Focus", value: "Backend · Java · Go" },
-      { label: "Based in", value: "Contagem, Brazil" },
-      { label: "Education", value: "Computer Science" },
+      { label: "Experience", value: "3+ years" },
+      { label: "Location", value: "Brazil · Remote (UTC−3)" },
       { label: "Languages", value: "Portuguese, English" },
     ],
   },
@@ -62,17 +62,14 @@ export const en: Dictionary = {
         company: "Engineering",
         location: "São Paulo, SP (Remote)",
         highlights: [
-          "Developed REST APIs, orchestrators, and validation middlewares in Go, both for building new microservices and migrating legacy services.",
-          "Migrated applications using Kubernetes for container orchestration and Kong as an API gateway to manage and secure traffic.",
-          "Implemented Go templates and validation middlewares to structure and ensure data consistency in requests, increasing the reliability of communication between systems.",
-          "Optimized the CI/CD pipeline through containerization with Docker and automated deployment pipelines in GitLab, increasing release speed and reliability.",
-          "Integrated internal systems via gRPC, HTTP, and messaging, with dashboards in Grafana and Kibana/Elastic for monitoring and observability.",
-          "Suggested process and system improvements, including Generative AI use cases, for one of the company's internal platforms, later implemented by the platform's technical leads.",
-          "Troubleshot and resolved production incidents as part of an on-call rotation.",
+          "Develop REST APIs, orchestrators, and validation middlewares in Go (REST, gRPC, SOAP/WSDL, and RabbitMQ with Kong) for production services, including workloads handling up to 30M requests/day, and modernized 22 legacy services in UAT by fixing Dockerfiles, Helm charts, incompatible SDKs, and migrating repos to current GitLab CI/CD pipelines.",
+          "Reduced a production service's execution time from 24.7s to 844ms (−96.6%) by diagnosing an O(n²) bottleneck on ~22k-line inputs and rewriting it in O(n), unblocking a production change that was timing out.",
+          "Shipped 40+ production changes during overnight maintenance windows with zero rollbacks, and handle on-call incidents within SLA with no escalations by isolating cascading failures across Kibana/Elastic logs and Grafana metrics.",
+          "Traced recurring 401 errors in dev/QA via X-Kong-Request-Id to misconfigured Kong routes; fixed 5 routes and published a runbook so other engineers can resolve the issue independently.",
         ],
       },
       empresa1: {
-        role: "Software Development Intern",
+        role: "Software Developer (Intern)",
         company: "Empresa 1",
         location: "Belo Horizonte, MG (Remote)",
         highlights: [
@@ -80,7 +77,6 @@ export const en: Dictionary = {
           "Designed and optimized SQL queries for relational databases, reducing response time by 30%.",
           "Designed and implemented REST APIs with Spring and Hibernate, efficiently integrating internal systems.",
           "Automated builds with Maven and managed database migrations with Liquibase, ensuring consistent CI/CD.",
-          "Worked in agile squads (Scrum), contributing to sprints, backlog refinement, and daily stand-ups for iterative, demand-driven deliveries.",
         ],
       },
     },
@@ -92,32 +88,50 @@ export const en: Dictionary = {
     repo: "Repository",
     privateRepo: "Private repository",
     site: "Website",
+    caseStudy: "Case study",
     items: {
       lombada: {
         summary:
-          "Tracker for manga volumes published in Brazil, with its own catalog and each user's collection and reading progress; Spring Boot API with Google sign-in and tests with Testcontainers, and a Next.js frontend.",
+          "Catalog and collection tracker for manga volumes published in Brazil, with an OpenAPI contract verified in CI, cookie sessions with Google sign-in, presigned R2 uploads, offline PWA, ~300 test files (Testcontainers and Playwright E2E), and OpenTelemetry + Sentry observability.",
       },
-      shoppingCart: {
+      soundCapsule: {
         summary:
-          "Shopping cart management microservice with MongoDB and Redis caching.",
-      },
-      mnemo: {
-        summary:
-          "Desktop app to organize and watch a local video library, browsing the real folder structure, with progress, tags and thumbnails.",
+          "Generates shareable 1080×1920 Last.fm listening-summary cards entirely in the browser, in 11 languages. Reached 1K+ unique visitors in its first week with <0.1% error rate across ~8K serverless invocations.",
       },
       habits: {
         name: "Habits Tracker",
         summary:
-          "Full-stack application for monitoring and maintaining daily habits, available for web and mobile.",
+          "Full-stack monorepo (PWA and offline-first Android with SQLite and outbox sync) powered by a Hono API on Cloudflare Workers/D1, shared Zod/OpenAPI contracts, quantitative and weekly goals, push notifications, and ~90 test files.",
       },
-      budgetStt: {
+      mnemo: {
         summary:
-          "Spring Boot expense-tracking API that accepts text and Portuguese speech: an assistant built with Spring AI and OpenAI transcribes the audio, records the expenses and replies with speech.",
+          "Desktop app for organizing and watching local video libraries without moving or renaming files, with a built-in player, progress tracking, and backups. 20 releases shipped (v2.9.0) and 380+ tests across Rust and TypeScript.",
       },
       poseMeme: {
         summary:
-          "Recognizes poses from the webcam in real time on a regular CPU and shows the matching meme, using an MLP classifier and CLIP to match memes to poses without training.",
+          "Recognizes 12 webcam poses in real time (~29 FPS on a regular CPU) and matches memes zero-shot with CLIP. Reaches 92% accuracy on unseen sessions (leave-one-session-out evaluation) with 436 unit tests.",
       },
+    },
+  },
+  caseStudy: {
+    eyebrow: "Case study",
+    backToProjects: "Back to projects",
+    visitSite: "Visit website",
+    contextLabel: "Problem",
+    decisionLabel: "Decision",
+    tradeoffLabel: "Trade-off",
+    nextTitle: "Next step",
+    nextLead:
+      "Want to talk about backend architecture or explore other projects?",
+    diagram: {
+      controlsLabel: "Diagram controls",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      resetZoom: "Reset zoom and position",
+      expand: "Expand fullscreen",
+      closeModal: "Close diagram",
+      hint: "Ctrl + scroll or buttons to zoom · drag to pan",
+      modalHint: "Scroll to zoom · drag to pan · Esc to close",
     },
   },
   skills: {
@@ -135,6 +149,7 @@ export const en: Dictionary = {
   education: {
     title: "Education",
     inProgress: "in progress",
+    formerly: "formerly",
     items: {
       postgrad: {
         degree:

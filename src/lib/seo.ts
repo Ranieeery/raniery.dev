@@ -17,26 +17,62 @@ export const ogImage = {
   contentType: "image/png",
 } as const;
 
-function languageAlternates(): Record<string, string> {
-  const entries = locales.map((l) => [htmlLang[l], `/${l}`] as const);
+function languageAlternates(path = ""): Record<string, string> {
+  const entries = locales.map((l) => [htmlLang[l], `/${l}${path}`] as const);
   return {
     ...Object.fromEntries(entries),
-    "x-default": `/${defaultLocale}`,
+    "x-default": `/${defaultLocale}${path}`,
   };
 }
 
-export function buildMetadata(locale: Locale, dict: Dictionary): Metadata {
+type BuildMetadataOptions = {
+  /** Route path after `/[lang]`, starting with `/` (e.g. `/projects/lombada`). */
+  path?: string;
+  title?: string;
+  description?: string;
+  type?: "profile" | "article";
+};
+
+export function buildMetadata(
+  locale: Locale,
+  dict: Dictionary,
+  options: BuildMetadataOptions = {}
+): Metadata {
+  const path = options.path ?? "";
+  const title = options.title ?? dict.meta.title;
+  const description = options.description ?? dict.meta.description;
+  const type = options.type ?? "profile";
+  const preview = sharePreview(locale, dict, {
+    path,
+    title,
+    description,
+    type,
+  });
+
   return {
     metadataBase: new URL(siteUrl),
-    title: dict.meta.title,
+    title,
     applicationName: profile.shortName,
     authors: [{ name: profile.name, url: siteUrl }],
     creator: profile.name,
     alternates: {
-      canonical: `/${locale}`,
-      languages: languageAlternates(),
+      canonical: `/${locale}${path}`,
+      languages: languageAlternates(path),
     },
-    ...sharePreview(locale, dict),
+    ...preview,
+    ...(path
+      ? {
+          openGraph: {
+            ...preview.openGraph,
+            images: {
+              url: `/${locale}/opengraph-image/${ogImage.id}`,
+              alt: dict.meta.ogAlt,
+              type: ogImage.contentType,
+              ...ogImage.size,
+            },
+          },
+        }
+      : {}),
     robots: { index: true, follow: true },
   };
 }
@@ -68,15 +104,27 @@ export function buildRedirectMetadata(): Metadata {
   };
 }
 
-/** Description, Open Graph and Twitter card fields shared by both pages. */
-function sharePreview(locale: Locale, dict: Dictionary) {
-  const { title, description } = dict.meta;
+/** Description, Open Graph and Twitter card fields shared across pages. */
+function sharePreview(
+  locale: Locale,
+  dict: Dictionary,
+  overrides: {
+    path?: string;
+    title?: string;
+    description?: string;
+    type?: "profile" | "article";
+  } = {}
+) {
+  const path = overrides.path ?? "";
+  const title = overrides.title ?? dict.meta.title;
+  const description = overrides.description ?? dict.meta.description;
+  const type = overrides.type ?? "profile";
 
   return {
     description,
     openGraph: {
-      type: "profile",
-      url: `/${locale}`,
+      type,
+      url: `/${locale}${path}`,
       siteName: profile.shortName,
       title,
       description,
@@ -84,8 +132,9 @@ function sharePreview(locale: Locale, dict: Dictionary) {
       alternateLocale: locales
         .filter((l) => l !== locale)
         .map((l) => ogLocale[l]),
-      firstName: profile.firstName,
-      lastName: profile.lastName,
+      ...(type === "profile"
+        ? { firstName: profile.firstName, lastName: profile.lastName }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -93,6 +142,29 @@ function sharePreview(locale: Locale, dict: Dictionary) {
       description,
     },
   } satisfies Metadata;
+}
+
+export function articleJsonLd(
+  locale: Locale,
+  {
+    path,
+    title,
+    description,
+  }: { path: string; title: string; description: string }
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    description,
+    url: `${siteUrl}/${locale}${path}`,
+    inLanguage: htmlLang[locale],
+    author: {
+      "@type": "Person",
+      name: profile.name,
+      url: `${siteUrl}/${locale}`,
+    },
+  };
 }
 
 export function personJsonLd(locale: Locale, dict: Dictionary) {

@@ -225,6 +225,16 @@
   .neon-dot {
     animation: neon-pulse 2.4s ease-in-out infinite;
   }
+
+  .diagram-flow {
+    animation: diagram-flow 1.8s linear infinite;
+  }
+}
+
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
 }
 
 @keyframes neon-pulse {

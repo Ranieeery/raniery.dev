@@ -11,7 +11,6 @@ export function Hero({ locale, dict }: HeroProps) {
 
   return (
     <section
-      id="top"
       aria-labelledby="hero-title"
       className="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-8 md:pt-28 md:pb-32"
     >

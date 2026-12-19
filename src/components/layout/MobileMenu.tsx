@@ -1,21 +1,32 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
+import type { Locale } from "@/i18n/config";
 import type { NavItem } from "./nav-items";
 import { useActiveSection } from "./use-active-section";
 
 type MobileMenuProps = {
+  locale: Locale;
   items: NavItem[];
   labels: { open: string; close: string; nav: string };
 };
 
 /** Disclosure-style navigation for small screens. */
-export function MobileMenu({ items, labels }: MobileMenuProps) {
+export function MobileMenu({ locale, items, labels }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const active = useActiveSection(items.map((item) => item.id));
+  const pathname = usePathname();
+  const isHome = pathname === `/${locale}`;
+  const scrollActive = useActiveSection(items.map((item) => item.id));
+  const active = isHome
+    ? scrollActive
+    : pathname.startsWith(`/${locale}/projects/`)
+      ? "projects"
+      : null;
 
   useEffect(() => {
     if (!open) return;
@@ -66,8 +77,8 @@ export function MobileMenu({ items, labels }: MobileMenuProps) {
         <ul className="mx-auto flex max-w-6xl flex-col px-5 py-4 sm:px-8">
           {items.map((item) => (
             <li key={item.id} className="border-b border-line last:border-b-0">
-              <a
-                href={`#${item.id}`}
+              <Link
+                href={isHome ? `#${item.id}` : `/${locale}#${item.id}`}
                 aria-current={active === item.id ? "location" : undefined}
                 onClick={() => setOpen(false)}
                 className="flex min-h-13 items-center justify-between text-lg font-medium hover:text-accent-text aria-[current]:text-accent-text"
@@ -79,7 +90,7 @@ export function MobileMenu({ items, labels }: MobileMenuProps) {
                     className="size-1.5 rounded-full bg-accent"
                   />
                 )}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
