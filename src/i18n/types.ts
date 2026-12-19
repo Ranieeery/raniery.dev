@@ -51,7 +51,12 @@ export type Dictionary = {
     privateRepo: string;
     site: string;
     caseStudy: string;
-    items: Record<ProjectId, { name?: string; summary: string }>;
+    readCaseStudy: string;
+    otherProjects: string;
+    items: Record<
+      ProjectId,
+      { name?: string; summary: string; previewAlt?: string }
+    >;
   };
   caseStudy: {
     eyebrow: string;
@@ -88,6 +93,9 @@ export type Dictionary = {
     title: string;
     lead: string;
     emailLabel: string;
+    copyEmail: string;
+    copied: string;
+    details: { label: string; value: string }[];
   };
-  footer: { note: string };
+  footer: { note: string; sourceCode: string };
 };

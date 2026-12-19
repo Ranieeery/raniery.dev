@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrowserPreview } from "@/components/ui/BrowserPreview";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
@@ -11,6 +12,8 @@ type ProjectsProps = { locale: Locale; dict: Dictionary; index: number };
 
 export function Projects({ locale, dict, index }: ProjectsProps) {
   const t = dict.projects;
+  const featured = projects.filter((p) => p.caseStudy && p.preview);
+  const regular = projects.filter((p) => !(p.caseStudy && p.preview));
 
   return (
     <Section id="projects" index={index} title={t.title}>
@@ -18,8 +21,95 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
         {t.intro}
       </p>
 
-      <ol className="mt-10 border-t border-line">
-        {projects.map((project, i) => {
+      {featured.map((project, i) => {
+        const copy = t.items[project.id];
+        const name = copy.name ?? project.name ?? project.id;
+        const caseHref = `/${locale}/projects/${project.caseStudy}`;
+
+        return (
+          <article
+            key={project.id}
+            data-reveal
+            className="mt-10 grid gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:items-start"
+          >
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs tracking-wider text-accent-text">
+                {String(i + 1).padStart(2, "0")} · {t.caseStudy}
+              </p>
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                <Link
+                  href={caseHref}
+                  className="link-underline transition-colors duration-200 hover:text-accent-text"
+                >
+                  {name}
+                </Link>
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">{copy.summary}</p>
+              <TechList
+                items={project.stack}
+                label={dict.common.stackLabel}
+                className="mt-5"
+              />
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link
+                  href={caseHref}
+                  className="group/cta inline-flex min-h-11 items-center gap-2 text-sm font-medium text-fg transition-colors duration-200 hover:text-accent-text"
+                >
+                  <span className="link-underline">{t.readCaseStudy}</span>
+                  <Icon
+                    name="arrowRight"
+                    size={16}
+                    className="transition-transform duration-300 ease-out-soft motion-safe:group-hover/cta:translate-x-0.5"
+                  />
+                </Link>
+                {project.site && (
+                  <ExternalLink
+                    href={project.site}
+                    newTabHint={dict.a11y.opensInNewTab}
+                    className="link-underline inline-flex min-h-11 items-center gap-1 font-mono text-xs text-muted transition-colors duration-200 hover:text-fg"
+                  >
+                    {t.site}
+                    <Icon name="arrowUpRight" size={13} />
+                  </ExternalLink>
+                )}
+              </div>
+              {!project.repo && (
+                <p className="mt-1 font-mono text-xs text-subtle">
+                  {t.privateRepo}
+                </p>
+              )}
+            </div>
+
+            {project.preview && project.site && (
+              <Link
+                href={caseHref}
+                aria-label={`${name} — ${t.readCaseStudy}`}
+                className="group block rounded-md lg:col-span-7"
+              >
+                <BrowserPreview
+                  url={project.site}
+                  lightSrc={project.preview.light}
+                  darkSrc={project.preview.dark}
+                  alt={copy.previewAlt ?? name}
+                  sizes="(min-width: 1024px) 760px, 100vw"
+                />
+              </Link>
+            )}
+          </article>
+        );
+      })}
+
+      {featured.length > 0 && regular.length > 0 && (
+        <p
+          data-reveal
+          className="mt-14 font-mono text-xs tracking-wider text-subtle uppercase"
+        >
+          {t.otherProjects}
+        </p>
+      )}
+
+      <ol className="mt-4 border-t border-line">
+        {regular.map((project, i) => {
           const copy = t.items[project.id];
           const name = copy.name ?? project.name ?? project.id;
           const caseHref = project.caseStudy
@@ -27,6 +117,7 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
             : null;
           const externalHref = project.site ?? project.repo;
           const isLinked = Boolean(caseHref ?? externalHref);
+          const number = featured.length + i + 1;
 
           return (
             <li
@@ -38,7 +129,7 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
                 aria-hidden
                 className="pt-1.5 font-mono text-xs text-subtle"
               >
-                {String(i + 1).padStart(2, "0")}
+                {String(number).padStart(2, "0")}
               </span>
 
               <div>
@@ -71,19 +162,6 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
                   )}
                 </h3>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-subtle">
-                  {caseHref && (
-                    <span className="text-accent-text">{t.caseStudy}</span>
-                  )}
-                  {caseHref && project.site && (
-                    <ExternalLink
-                      href={project.site}
-                      newTabHint={dict.a11y.opensInNewTab}
-                      className="link-underline relative z-10 -my-2.5 inline-flex min-h-11 items-center gap-1 py-2.5 transition-colors duration-200 hover:text-accent-text"
-                    >
-                      {t.site}
-                      <Icon name="arrowUpRight" size={12} />
-                    </ExternalLink>
-                  )}
                   {!project.repo && <span>{t.privateRepo}</span>}
                   {!caseHref && project.site && project.repo && (
                     <ExternalLink

@@ -1,4 +1,5 @@
 import { CurrentYear } from "@/components/ui/CurrentYear";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { profile } from "@/content/profile";
@@ -14,9 +15,20 @@ export function Footer({ dict }: FooterProps) {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-subtle sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <div className="flex flex-col gap-2">
           <Logo variant="closing" className="text-fg opacity-80" />
-          <p>
-            © <CurrentYear fallback={buildYear} /> {profile.name}.{" "}
-            {dict.footer.note}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              © <CurrentYear fallback={buildYear} /> {profile.name}.{" "}
+              {dict.footer.note}
+            </span>
+            <span aria-hidden>·</span>
+            <ExternalLink
+              href={profile.repo}
+              newTabHint={dict.a11y.opensInNewTab}
+              className="link-underline inline-flex items-center gap-1 text-muted transition-colors duration-200 hover:text-fg"
+            >
+              {dict.footer.sourceCode}
+              <Icon name="arrowUpRight" size={14} />
+            </ExternalLink>
           </p>
         </div>
         <a

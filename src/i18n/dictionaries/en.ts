@@ -62,10 +62,10 @@ export const en: Dictionary = {
         company: "Engineering",
         location: "São Paulo, SP (Remote)",
         highlights: [
-          "Develop REST APIs, orchestrators, and validation middlewares in Go (REST, gRPC, SOAP/WSDL, and RabbitMQ with Kong) for production services, including workloads handling up to 30M requests/day, and modernized 22 legacy services in UAT by fixing Dockerfiles, Helm charts, incompatible SDKs, and migrating repos to current GitLab CI/CD pipelines.",
-          "Reduced a production service's execution time from 24.7s to 844ms (−96.6%) by diagnosing an O(n²) bottleneck on ~22k-line inputs and rewriting it in O(n), unblocking a production change that was timing out.",
-          "Shipped 40+ production changes during overnight maintenance windows with zero rollbacks, and handle on-call incidents within SLA with no escalations by isolating cascading failures across Kibana/Elastic logs and Grafana metrics.",
-          "Traced recurring 401 errors in dev/QA via X-Kong-Request-Id to misconfigured Kong routes; fixed 5 routes and published a runbook so other engineers can resolve the issue independently.",
+          "Develop REST APIs, orchestrators, and validation middlewares in Go (REST, gRPC, SOAP/WSDL, and RabbitMQ with Kong) for production services, including workloads handling up to **30M requests/day**, and modernized **22 legacy services** in UAT by fixing Dockerfiles, Helm charts, incompatible SDKs, and migrating repos to current GitLab CI/CD pipelines.",
+          "Reduced a production service's execution time from **24.7s to 844ms (−96.6%)** by diagnosing an O(n²) bottleneck on ~22k-line inputs and rewriting it in O(n), unblocking a production change that was timing out.",
+          "Shipped **40+ production changes** during overnight maintenance windows with **zero rollbacks**, and handle on-call incidents within SLA with no escalations by isolating cascading failures across Kibana/Elastic logs and Grafana metrics.",
+          "Traced recurring 401 errors in dev/QA via X-Kong-Request-Id to misconfigured Kong routes; fixed **5 routes** and published a **runbook** so other engineers can resolve the issue independently.",
         ],
       },
       empresa1: {
@@ -73,8 +73,8 @@ export const en: Dictionary = {
         company: "Empresa 1",
         location: "Belo Horizonte, MG (Remote)",
         highlights: [
-          "Collaborated on the migration of a legacy C++ application to the web using Spring Framework and AngularJS.",
-          "Designed and optimized SQL queries for relational databases, reducing response time by 30%.",
+          "Collaborated on the migration of a legacy **C++ application to the web** using Spring Framework and AngularJS.",
+          "Designed and optimized SQL queries for relational databases, reducing response time by **30%**.",
           "Designed and implemented REST APIs with Spring and Hibernate, efficiently integrating internal systems.",
           "Automated builds with Maven and managed database migrations with Liquibase, ensuring consistent CI/CD.",
         ],
@@ -89,10 +89,14 @@ export const en: Dictionary = {
     privateRepo: "Private repository",
     site: "Website",
     caseStudy: "Case study",
+    readCaseStudy: "Read case study",
+    otherProjects: "Other projects",
     items: {
       lombada: {
         summary:
           "Catalog and collection tracker for manga volumes published in Brazil, with an OpenAPI contract verified in CI, cookie sessions with Google sign-in, presigned R2 uploads, offline PWA, ~300 test files (Testcontainers and Playwright E2E), and OpenTelemetry + Sentry observability.",
+        previewAlt:
+          "Screenshot of the Lombada homepage showing the Brazilian manga catalog",
       },
       soundCapsule: {
         summary:
@@ -174,6 +178,13 @@ export const en: Dictionary = {
     title: "Contact",
     lead: "If you'd like to get in touch, email is the fastest way to reach me.",
     emailLabel: "Send an email",
+    copyEmail: "Copy email",
+    copied: "Copied",
+    details: [
+      { label: "Focus", value: "Backend & AI engineering" },
+      { label: "Work model", value: "Remote · Brazil & international" },
+      { label: "Timezone", value: "UTC−3" },
+    ],
   },
-  footer: { note: "Built with Next.js." },
+  footer: { note: "Built with Next.js.", sourceCode: "Source code" },
 };

@@ -67,6 +67,7 @@ export default async function RootLayout({
   return (
     <html
       lang={htmlLang[lang]}
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >

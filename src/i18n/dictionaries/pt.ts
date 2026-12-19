@@ -62,10 +62,10 @@ export const pt: Dictionary = {
         company: "Engineering do Brasil",
         location: "São Paulo, SP (Remoto)",
         highlights: [
-          "Desenvolvo APIs REST, orquestradores e middlewares em Go (REST, gRPC, SOAP/WSDL e RabbitMQ com Kong) para serviços em produção, incluindo fluxos com até 30 milhões de requisições/dia, e modernizei 22 serviços legados em UAT, corrigindo Dockerfiles, Helm charts, SDKs incompatíveis e migrando pipelines para o GitLab atual.",
-          "Reduzi o tempo de execução de um serviço em produção de 24,7s para 844ms (−96,6%) ao diagnosticar um gargalo O(n²) em entradas de ~22 mil linhas e reescrevê-lo em O(n), desbloqueando uma mudança que estourava timeout.",
-          "Apliquei mais de 40 mudanças em produção em janelas noturnas com zero rollbacks e atuo no plantão resolvendo incidentes dentro do SLA e sem escalações, isolando falhas em cascata com Kibana/Elastic e Grafana.",
-          "Rastreei erros 401 recorrentes em dev/QA via X-Kong-Request-Id até rotas mal configuradas no Kong; corrigi 5 rotas e publiquei um runbook para que outros engenheiros resolvam o problema de forma autônoma.",
+          "Desenvolvo APIs REST, orquestradores e middlewares em Go (REST, gRPC, SOAP/WSDL e RabbitMQ com Kong) para serviços em produção, incluindo fluxos com até **30 milhões de requisições/dia**, e modernizei **22 serviços legados** em UAT, corrigindo Dockerfiles, Helm charts, SDKs incompatíveis e migrando pipelines para o GitLab atual.",
+          "Reduzi o tempo de execução de um serviço em produção de **24,7s para 844ms (−96,6%)** ao diagnosticar um gargalo O(n²) em entradas de ~22 mil linhas e reescrevê-lo em O(n), desbloqueando uma mudança que estourava timeout.",
+          "Apliquei **mais de 40 mudanças em produção** em janelas noturnas com **zero rollbacks** e atuo no plantão resolvendo incidentes dentro do SLA e sem escalações, isolando falhas em cascata com Kibana/Elastic e Grafana.",
+          "Rastreei erros 401 recorrentes em dev/QA via X-Kong-Request-Id até rotas mal configuradas no Kong; corrigi **5 rotas** e publiquei um **runbook** para que outros engenheiros resolvam o problema de forma autônoma.",
         ],
       },
       empresa1: {
@@ -73,8 +73,8 @@ export const pt: Dictionary = {
         company: "Empresa 1",
         location: "Belo Horizonte, MG (Remoto)",
         highlights: [
-          "Migração de uma aplicação legada em C++ para a web utilizando Spring Framework e AngularJS.",
-          "Criação e otimização de consultas SQL em bancos de dados relacionais, reduzindo o tempo de resposta em 30%.",
+          "Migração de uma aplicação legada em **C++ para a web** utilizando Spring Framework e AngularJS.",
+          "Criação e otimização de consultas SQL em bancos de dados relacionais, reduzindo o tempo de resposta em **30%**.",
           "Implementação de APIs REST com Spring e Hibernate, integrando sistemas internos de maneira eficiente.",
           "Automação de builds com Maven e migrações de banco com Liquibase, assegurando um CI/CD consistente.",
         ],
@@ -89,10 +89,14 @@ export const pt: Dictionary = {
     privateRepo: "Repositório privado",
     site: "Site",
     caseStudy: "Estudo de caso",
+    readCaseStudy: "Ler estudo de caso",
+    otherProjects: "Outros projetos",
     items: {
       lombada: {
         summary:
           "Catálogo e tracker de volumes de mangá publicados no Brasil, com contrato OpenAPI validado no CI, sessões em cookies com login Google, uploads pré-assinados no R2, PWA offline, ~300 arquivos de teste (Testcontainers e Playwright E2E) e observabilidade com OpenTelemetry e Sentry.",
+        previewAlt:
+          "Captura de tela da página inicial do Lombada mostrando o catálogo de mangás publicados no Brasil",
       },
       soundCapsule: {
         summary:
@@ -173,6 +177,13 @@ export const pt: Dictionary = {
     title: "Contato",
     lead: "Se quiser entrar em contato, o caminho mais rápido é por e-mail.",
     emailLabel: "Enviar e-mail",
+    copyEmail: "Copiar e-mail",
+    copied: "Copiado",
+    details: [
+      { label: "Interesse", value: "Engenharia back-end e IA" },
+      { label: "Modelo", value: "Remoto · Brasil e exterior" },
+      { label: "Fuso", value: "UTC−3" },
+    ],
   },
-  footer: { note: "Feito com Next.js." },
+  footer: { note: "Feito com Next.js.", sourceCode: "Código-fonte" },
 };

@@ -1,3 +1,7 @@
+import type { StaticImageData } from "next/image";
+import lombadaDark from "@/assets/lombada-dark.png";
+import lombadaLight from "@/assets/lombada-light.png";
+
 /**
  * Language-independent facts. Anything that needs translating lives in the
  * dictionaries, keyed by the same ids used here.
@@ -11,6 +15,7 @@ export const profile = {
   lastName: "Meireles Goulart",
   shortName: "Raniery Goulart",
   email: "hello@raniery.dev",
+  repo: "https://github.com/Ranieeery/raniery.dev",
   /** Structured address for the Person JSON-LD; ISO 3166 country code. */
   address: { locality: "Contagem", region: "MG", country: "BR" },
   /** Short stack summary shown on the Open Graph image. */
@@ -91,6 +96,10 @@ export const projects = [
     repo: null,
     site: "https://lombada.app.br",
     caseStudy: "lombada",
+    preview: {
+      light: lombadaLight,
+      dark: lombadaDark,
+    },
     stack: [
       "Java 25",
       "Spring Boot 4",
@@ -107,6 +116,7 @@ export const projects = [
     repo: "https://github.com/Ranieeery/sound-capsule",
     site: "https://sound-capsule-fm.vercel.app",
     caseStudy: null,
+    preview: null,
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vitest", "Vercel"],
   },
   {
@@ -115,6 +125,7 @@ export const projects = [
     repo: "https://github.com/Ranieeery/Habits-tracker",
     site: null,
     caseStudy: null,
+    preview: null,
     stack: [
       "TypeScript",
       "Hono",
@@ -131,6 +142,7 @@ export const projects = [
     repo: "https://github.com/Ranieeery/mnemo",
     site: null,
     caseStudy: null,
+    preview: null,
     stack: ["Rust", "Tauri", "TypeScript", "React", "SQLite", "ffmpeg"],
   },
   {
@@ -139,6 +151,7 @@ export const projects = [
     repo: "https://github.com/Ranieeery/pose-to-meme",
     site: null,
     caseStudy: null,
+    preview: null,
     stack: ["Python", "MediaPipe", "OpenCV", "scikit-learn", "CLIP", "pytest"],
   },
 ] as const satisfies readonly {
@@ -151,6 +164,11 @@ export const projects = [
   site: string | null;
   /** Case study slug under `/[lang]/projects/[slug]`, or `null` when none exists. */
   caseStudy: string | null;
+  /** Theme-aware statically imported screenshots (content-hashed), or `null`. */
+  preview: {
+    light: StaticImageData;
+    dark: StaticImageData;
+  } | null;
   stack: readonly string[];
 }[];
 

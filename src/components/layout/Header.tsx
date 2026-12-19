@@ -8,6 +8,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { DesktopNav } from "./DesktopNav";
 import { MobileMenu } from "./MobileMenu";
 import { getNavItems } from "./nav-items";
+import { ReadingProgress } from "./ReadingProgress";
 
 type HeaderProps = { locale: Locale; dict: Dictionary };
 
@@ -55,6 +56,7 @@ export function Header({ locale, dict }: HeaderProps) {
           />
         </div>
       </div>
+      <ReadingProgress />
     </header>
   );
 }

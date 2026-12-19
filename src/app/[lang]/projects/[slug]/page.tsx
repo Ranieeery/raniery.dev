@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LombadaDiagram } from "@/components/case-studies/LombadaDiagram";
+import { BrowserPreview } from "@/components/ui/BrowserPreview";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
@@ -115,6 +116,21 @@ export default async function ProjectCaseStudyPage({
                   </div>
                 ))}
               </dl>
+
+              {project?.preview && project.site && (
+                <div className="mt-12">
+                  <BrowserPreview
+                    url={project.site}
+                    lightSrc={project.preview.light}
+                    darkSrc={project.preview.dark}
+                    alt={
+                      dict.projects.items[project.id].previewAlt ?? study.title
+                    }
+                    sizes="(min-width: 1152px) 1200px, 100vw"
+                    priority
+                  />
+                </div>
+              )}
             </div>
           </header>
 
