@@ -88,9 +88,13 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
 - **Architecture diagrams (`LombadaDiagram.tsx` + `DiagramViewer.tsx`):**
   - Responsive dual SVG: spacious horizontal flowchart on `md+`, dedicated
     vertical flowchart on mobile, styled exclusively via CSS variables.
-  - Core backend nodes use `--accent` borders; all connectors and protocol
-    badges stay neutral (`--fg-subtle` / `--border`) to avoid ambiguous color
-    coding.
+  - Core backend nodes use `--accent` borders; all connectors and labels stay
+    neutral (`--fg-subtle` / `--border`).
+  - Each arrow is a real call, from who starts it to who receives it, with a
+    label on both variants. Lines are solid; dashes and motion mark only a
+    restricted flow, explained in the caption.
+  - Text renders at about 10px or more at the inline size. Size the `viewBox`
+    close to the rendered width instead of shrinking the text.
   - `DiagramViewer` follows GitHub's Mermaid controls: a pad with pan arrows
     around a reset button plus zoom in/out, and a fullscreen button at the top
     right. The inline pad sits below the diagram so it never covers a node.

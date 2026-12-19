@@ -95,7 +95,7 @@ export const en: SameShape<typeof pt> = {
     items: {
       lombada: {
         summary:
-          "Catalog and collection tracker for manga volumes published in Brazil, with an OpenAPI contract verified in CI, cookie sessions with Google sign-in, presigned R2 uploads, offline PWA, ~300 test files (Testcontainers and Playwright E2E), and OpenTelemetry + Sentry observability.",
+          "Catalog and collection tracker for manga volumes published in Brazil, with an OpenAPI contract verified in CI, cookie sessions with Google sign-in, presigned R2 uploads, offline PWA, ~440 test files (Testcontainers and Playwright E2E), and OpenTelemetry + Sentry observability.",
         previewAlt:
           "Screenshot of the Lombada homepage showing the Brazilian manga catalog",
       },

@@ -41,7 +41,9 @@ export type CaseStudyCopy = {
       edgeAuth: string;
       edgeSql: string;
       edgeObs: string;
-      edgePresign: string;
+      edgeLogin: string;
+      edgeErrors: string;
+      edgeCovers: string;
       edgeUpload: string;
     };
     highlights: readonly string[];

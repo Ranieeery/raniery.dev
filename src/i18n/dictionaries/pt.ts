@@ -95,7 +95,7 @@ export const pt = {
     items: {
       lombada: {
         summary:
-          "Catálogo e tracker de volumes de mangá publicados no Brasil, com contrato OpenAPI validado no CI, sessões em cookies com login Google, uploads pré-assinados no R2, PWA offline, ~300 arquivos de teste (Testcontainers e Playwright E2E) e observabilidade com OpenTelemetry e Sentry.",
+          "Catálogo e tracker de volumes de mangá publicados no Brasil, com contrato OpenAPI validado no CI, sessões em cookies com login Google, uploads pré-assinados no R2, PWA offline, ~440 arquivos de teste (Testcontainers e Playwright E2E) e observabilidade com OpenTelemetry e Sentry.",
         previewAlt:
           "Captura de tela da página inicial do Lombada mostrando o catálogo de mangás publicados no Brasil",
       },

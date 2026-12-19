@@ -264,7 +264,7 @@ export function DiagramViewer({
         <div
           ref={stageRef}
           {...handlers}
-          className={`relative overflow-hidden px-4 pt-16 pb-4 sm:px-6 sm:pb-6 ${
+          className={`relative overflow-hidden px-2 pt-16 pb-4 sm:px-6 sm:pb-6 ${
             canDrag ? "touch-none" : "touch-pan-y"
           } ${
             dragging

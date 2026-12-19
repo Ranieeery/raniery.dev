@@ -10,9 +10,9 @@ export const en: SameShape<typeof pt> = {
     "Catalog and collection tracker for physical manga volumes published in Brazil, built with Java 25, Spring Boot 4, PostgreSQL 18, and Next.js.",
   facts: [
     { label: "Backend", value: "Java 25 · Spring Boot 4" },
-    { label: "Database", value: "PostgreSQL 18 · 28 migrations" },
+    { label: "Database", value: "PostgreSQL 18 · 30 migrations" },
     { label: "Frontend", value: "Next.js 16 · SSR · PWA" },
-    { label: "Quality", value: "~300 test files · k6" },
+    { label: "Quality", value: "~440 test files · k6" },
   ],
   problem: {
     title: "The problem",
@@ -26,9 +26,9 @@ export const en: SameShape<typeof pt> = {
     intro:
       "A monorepo split into a REST API (Spring Boot), web app (Next.js), and load-testing suite (k6). The design keeps clean boundaries between public rendering, database invariants, and binary asset traffic.",
     diagramAriaLabel:
-      "Lombada architecture diagram: the browser and PWA talk to the Next.js frontend and Spring Boot API; the browser uploads covers directly to Cloudflare R2 via presigned URLs; the API connects to PostgreSQL 18, verifies Google sign-in, and emits telemetry to OpenTelemetry and Sentry.",
+      "Lombada architecture diagram: the browser calls the Next.js frontend and the Spring Boot API, signs in with Google and, for administrators, uploads covers straight to Cloudflare R2 with a URL presigned by the API; Next.js calls the API to render public pages, reads covers from R2, and sends errors to Sentry; the API queries PostgreSQL 18, fetches the keys that validate sign-in from Google, and sends telemetry through OpenTelemetry and errors to Sentry.",
     diagramCaption:
-      "Core components and request flows, independent of hosting infrastructure.",
+      "Each arrow goes from who starts the call to who receives it. The dashed line is the admin-only upload.",
     diagram: {
       browserTitle: "Browser / PWA",
       browserSub: "Catalog · offline PWA",
@@ -39,7 +39,7 @@ export const en: SameShape<typeof pt> = {
       dbTitle: "PostgreSQL 18",
       dbSub: "Flyway · Envers · ICU",
       storageTitle: "Cloudflare R2",
-      storageSub: "Covers · presigned PUT",
+      storageSub: "Covers · object storage",
       authTitle: "Google Identity",
       authSub: "Sign-in · JWKS",
       obsTitle: "OTel + Sentry",
@@ -49,9 +49,11 @@ export const en: SameShape<typeof pt> = {
       edgeRest: "REST · OpenAPI",
       edgeAuth: "JWKS",
       edgeSql: "SQL · JPA",
-      edgeObs: "OTLP",
-      edgePresign: "RBAC · URL",
-      edgeUpload: "Direct PUT (admin · RBAC)",
+      edgeObs: "OTLP · errors",
+      edgeLogin: "Login",
+      edgeErrors: "Errors",
+      edgeCovers: "GET · covers",
+      edgeUpload: "PUT · presigned URL (admin)",
     },
     highlights: [
       "Public catalog pages (home, search, series, volume, and releases) are server-rendered by Next.js without coupling to user sessions; personal collection data loads only for authenticated clients.",
@@ -69,7 +71,7 @@ export const en: SameShape<typeof pt> = {
         decision:
           "I split the model into series, volume, and cover variant. The display label is decoupled from a numeric sort key. Ownership is tracked per variant and reading progress per volume, with series status (incomplete, up to date, or complete) computed in a single place in the API. Critical invariants live in the schema via CHECK constraints, constraint triggers, pt_br_icu collation, and Hibernate Envers auditing.",
         tradeoff:
-          "More discipline required in migrations (28 Flyway scripts) and queries, in exchange for preventing invalid states before they ever reach application code.",
+          "More discipline required in migrations (30 Flyway scripts) and queries, in exchange for preventing invalid states before they ever reach application code.",
       },
       {
         title: "CI-enforced end-to-end OpenAPI contract",
@@ -105,7 +107,7 @@ export const en: SameShape<typeof pt> = {
     intro:
       "Even as a solo project, the delivery pipeline was built for high confidence on every release and quick diagnosis when issues surface.",
     highlights: [
-      "Around 300 test files covering backend (JUnit 6, AssertJ, Mockito, MockMvc, and Testcontainers against real PostgreSQL 18) and frontend (Vitest plus Playwright E2E with axe accessibility checks against the real API).",
+      "Around 440 test files covering backend (JUnit 6, AssertJ, Mockito, MockMvc, and Testcontainers against real PostgreSQL 18) and frontend (Vitest plus Playwright E2E with axe accessibility checks against the real API).",
       "Automated CI gates for Spotless formatting, Checkstyle, OpenAPI contract verification, and JaCoCo coverage.",
       "Load tests written with k6 to validate catalog endpoints under concurrent traffic.",
       "Observability through OpenTelemetry (metrics, distributed traces, and traceId correlation in logs and errors) paired with Sentry across backend and frontend.",

@@ -11,9 +11,10 @@ type LombadaDiagramProps = {
 };
 
 /**
- * Responsive flowchart SVG architecture diagram for Lombada:
- * horizontal on desktop (md+) and vertical on mobile, wrapped with GitHub-style
- * pan, zoom, and fullscreen controls.
+ * Architecture diagram for Lombada: three columns on desktop (md+) and a
+ * vertical flow on mobile. Each arrow is a real call, from who starts it to
+ * who receives it. The API only signs upload URLs, so it has no arrow to R2;
+ * covers are read by the Next.js image optimizer.
  */
 export function LombadaDiagram({
   title,
@@ -26,7 +27,7 @@ export function LombadaDiagram({
     <DiagramViewer
       caption={caption}
       modalTitle={title}
-      aspectClassName="aspect-[360/720] md:aspect-[1200/500] print:aspect-[1200/500]"
+      aspectClassName="aspect-[356/612] md:aspect-[950/438] print:aspect-[950/438]"
       labels={controls}
       expandedContent={
         <>
@@ -63,391 +64,261 @@ type VariantProps = {
   idPrefix: string;
 };
 
-function DesktopDiagram({ ariaLabel, labels, idPrefix }: VariantProps) {
-  const arrowId = `${idPrefix}-arr-d`;
+function DesktopDiagram({ ariaLabel, labels: t, idPrefix }: VariantProps) {
+  const arrow = `${idPrefix}-arr-d`;
+  const column = { w: 205, h: 72 };
 
   return (
     <svg
-      viewBox="0 0 1200 500"
+      viewBox="0 0 950 438"
       role="img"
       aria-label={ariaLabel}
       className="hidden h-auto w-full md:block print:block"
     >
-      <defs>
-        <marker
-          id={arrowId}
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
-          <path
-            d="M1 1.2 L7 4 L1 6.8"
-            fill="none"
-            stroke="var(--fg-subtle)"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </marker>
-      </defs>
+      <ArrowMarker id={arrow} />
 
-      {/* 1. Browser -> Next.js */}
-      <path
-        d="M126 168 V108 Q126 98 136 98 H302"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      {/* Browser -> Next.js, API, Google, R2 */}
+      <Edge d="M112 240 V108 Q112 98 122 98 H383" arrow={arrow} />
+      <Edge d="M215 276 H383" arrow={arrow} />
+      <Edge d="M112 312 V394 Q112 404 122 404 H733" arrow={arrow} />
+      <Edge d="M75 240 V44 Q75 34 85 34 H733" arrow={arrow} dashed />
+      {/* Next.js -> API, R2, Sentry */}
+      <Edge d="M487 124 V238" arrow={arrow} />
+      <Edge d="M590 74 H733" arrow={arrow} />
+      <Edge
+        d="M590 108 H652 Q662 108 662 118 V154 Q662 164 672 164 H733"
+        arrow={arrow}
       />
-      {/* 2. Next.js -> API */}
-      <path
-        d="M524 98 H646 Q656 98 656 108 V164"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      {/* API -> OpenTelemetry + Sentry, PostgreSQL, Google */}
+      <Edge
+        d="M590 260 H652 Q662 260 662 250 V200 Q662 190 672 190 H733"
+        arrow={arrow}
       />
-      {/* 3. Browser -> API (straight) */}
-      <path
-        d="M236 212 H594"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* 4. API -> Google Identity */}
-      <path
-        d="M750 166 V72 Q750 62 760 62 H962"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* 5. API -> PostgreSQL (straight) */}
-      <path
-        d="M820 190 H962"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* 6. API -> OTel + Sentry */}
-      <path
-        d="M760 256 V298 Q760 308 770 308 H962"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* 7. API -> Cloudflare R2 (RBAC URL) */}
-      <path
-        d="M684 256 V398 Q684 408 694 408 H962"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* 8. Browser -> Cloudflare R2 (direct PUT by admin) */}
-      <path
-        d="M126 254 V438 Q126 448 136 448 H962"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
+      <Edge d="M590 290 H733" arrow={arrow} />
+      <Edge d="M530 312 V364 Q530 374 540 374 H733" arrow={arrow} />
 
-      {/* Edge labels */}
-      <EdgeLabel x={213} y={98} text={labels.edgeHttps} />
-      <EdgeLabel x={592} y={98} text={labels.edgeSsr} />
-      <EdgeLabel x={415} y={212} text={labels.edgeRest} />
-      <EdgeLabel x={856} y={62} text={labels.edgeAuth} />
-      <EdgeLabel x={886} y={190} text={labels.edgeSql} />
-      <EdgeLabel x={864} y={308} text={labels.edgeObs} />
-      <EdgeLabel x={824} y={408} text={labels.edgePresign} />
-      <EdgeLabel x={415} y={448} text={labels.edgeUpload} />
+      <EdgeLabel x={248} y={98} text={t.edgeHttps} />
+      <EdgeLabel x={299} y={276} text={t.edgeRest} />
+      <EdgeLabel x={340} y={404} text={t.edgeLogin} />
+      <EdgeLabel x={248} y={34} text={t.edgeUpload} />
+      <EdgeLabel x={487} y={181} text={t.edgeSsr} />
+      <EdgeLabel x={658} y={74} text={t.edgeCovers} />
+      <EdgeLabel x={662} y={136} text={t.edgeErrors} />
+      <EdgeLabel x={662} y={225} text={t.edgeObs} />
+      <EdgeLabel x={658} y={290} text={t.edgeSql} />
+      <EdgeLabel x={634} y={374} text={t.edgeAuth} />
 
-      {/* Nodes */}
-      <DiagramNode
-        x={16}
-        y={168}
-        w={220}
-        h={86}
-        title={labels.browserTitle}
-        sub={labels.browserSub}
+      <Node
+        {...column}
+        x={10}
+        y={240}
+        title={t.browserTitle}
+        sub={t.browserSub}
       />
-      <DiagramNode
-        x={304}
-        y={54}
-        w={220}
-        h={86}
-        title={labels.webTitle}
-        sub={labels.webSub}
-      />
-      <DiagramNode
-        x={596}
-        y={166}
-        w={224}
-        h={90}
-        title={labels.apiTitle}
-        sub={labels.apiSub}
+      <Node {...column} x={385} y={52} title={t.webTitle} sub={t.webSub} />
+      <Node
+        {...column}
+        x={385}
+        y={240}
+        title={t.apiTitle}
+        sub={t.apiSub}
         accent
       />
-      <DiagramNode
-        x={964}
-        y={22}
-        w={220}
-        h={80}
-        title={labels.authTitle}
-        sub={labels.authSub}
+      <Node
+        {...column}
+        x={735}
+        y={18}
+        title={t.storageTitle}
+        sub={t.storageSub}
       />
-      <DiagramNode
-        x={964}
-        y={148}
-        w={220}
-        h={84}
-        title={labels.dbTitle}
-        sub={labels.dbSub}
+      <Node {...column} x={735} y={140} title={t.obsTitle} sub={t.obsSub} />
+      <Node
+        {...column}
+        x={735}
+        y={240}
+        title={t.dbTitle}
+        sub={t.dbSub}
         accent
       />
-      <DiagramNode
-        x={964}
-        y={268}
-        w={220}
-        h={80}
-        title={labels.obsTitle}
-        sub={labels.obsSub}
-      />
-      <DiagramNode
-        x={964}
-        y={388}
-        w={220}
-        h={84}
-        title={labels.storageTitle}
-        sub={labels.storageSub}
-      />
+      <Node {...column} x={735} y={352} title={t.authTitle} sub={t.authSub} />
     </svg>
   );
 }
 
-function MobileDiagram({ ariaLabel, labels, idPrefix }: VariantProps) {
-  const arrowId = `${idPrefix}-arr-m`;
+function MobileDiagram({ ariaLabel, labels: t, idPrefix }: VariantProps) {
+  const arrow = `${idPrefix}-arr-m`;
 
   return (
     <svg
-      viewBox="0 0 360 720"
+      viewBox="0 0 356 612"
       role="img"
       aria-label={ariaLabel}
       className="block h-auto w-full md:hidden print:hidden"
     >
-      <defs>
-        <marker
-          id={arrowId}
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="6"
-          markerHeight="6"
-          orient="auto-start-reverse"
-        >
-          <path
-            d="M1 1.2 L7 4 L1 6.8"
-            fill="none"
-            stroke="var(--fg-subtle)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </marker>
-      </defs>
+      <ArrowMarker id={arrow} />
 
-      {/* Browser -> Next.js */}
-      <path
-        d="M116 84 V142"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      {/* Browser -> Next.js, API, Google (inner rail), R2 (outer rail) */}
+      <Edge d="M241 70 V116" arrow={arrow} />
+      <Edge d="M100 70 V222" arrow={arrow} />
+      <Edge d="M46 54 H42 Q34 54 34 62 V351 Q34 359 42 359 H44" arrow={arrow} />
+      <Edge
+        d="M46 30 H16 Q8 30 8 38 V510 Q8 518 16 518 H119 Q127 518 127 526 V540"
+        arrow={arrow}
+        dashed
       />
-      {/* Next.js -> API */}
-      <path
-        d="M116 210 V272"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      {/* Next.js -> API, Sentry (middle rail), R2 (outer rail) */}
+      <Edge d="M241 176 V222" arrow={arrow} />
+      <Edge
+        d="M322 156 H331 Q339 156 339 164 V457 Q339 465 331 465 H252"
+        arrow={arrow}
       />
-      {/* Browser -> API (direct REST) */}
-      <path
-        d="M260 84 V272"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      <Edge
+        d="M322 138 H340 Q348 138 348 146 V563 Q348 571 340 571 H224"
+        arrow={arrow}
       />
-      {/* Browser -> R2 (left rail, direct PUT) */}
-      <path
-        d="M52 50 H20 Q12 50 12 58 V660 Q12 668 20 668 H62"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* API -> PostgreSQL */}
-      <path
-        d="M196 346 V402"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* API -> Google Identity */}
-      <path
-        d="M112 346 V374 Q112 380 106 380 H56 Q48 380 48 388 V530 Q48 538 56 538 H62"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.25"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* API -> OTel + Sentry */}
-      <path
-        d="M312 346 V508 Q312 516 304 516 H276 V526"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.25"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
-      />
-      {/* API -> R2 (right rail, RBAC URL) */}
-      <path
-        d="M332 310 H342 Q348 310 348 318 V660 Q348 668 340 668 H326"
-        fill="none"
-        stroke="var(--fg-subtle)"
-        strokeWidth="1.35"
-        strokeDasharray="4 4"
-        className="diagram-flow"
-        markerEnd={`url(#${arrowId})`}
+      {/* API -> Google, PostgreSQL, OpenTelemetry (inner rail) */}
+      <Edge d="M105 282 V328" arrow={arrow} />
+      <Edge d="M246 282 V328" arrow={arrow} />
+      <Edge
+        d="M322 253 Q330 253 330 261 V404 Q330 412 322 412 H178 Q170 412 170 420 V434"
+        arrow={arrow}
       />
 
-      {/* Edge labels */}
-      <EdgeLabel x={116} y={112} text={labels.edgeHttps} compact />
-      <EdgeLabel x={116} y={242} text={labels.edgeSsr} compact />
-      <EdgeLabel x={260} y={176} text={labels.edgeRest} compact />
-      <EdgeLabel x={196} y={374} text={labels.edgeSql} compact />
-      <EdgeLabel x={194} y={616} text={labels.edgeUpload} compact />
+      <EdgeLabel compact x={241} y={92} text={t.edgeHttps} />
+      <EdgeLabel compact x={100} y={147} text={t.edgeRest} />
+      <EdgeLabel compact x={241} y={198} text={t.edgeSsr} />
+      <EdgeLabel compact x={34} y={304} text={t.edgeLogin} />
+      <EdgeLabel compact x={105} y={304} text={t.edgeAuth} />
+      <EdgeLabel compact x={246} y={304} text={t.edgeSql} />
+      <EdgeLabel compact x={252} y={412} text={t.edgeObs} />
+      <EdgeLabel compact x={298} y={465} text={t.edgeErrors} />
+      <EdgeLabel compact x={290} y={571} text={t.edgeCovers} />
+      <EdgeLabel compact x={140} y={516} text={t.edgeUpload} />
 
-      {/* Nodes */}
-      <DiagramNode
-        x={54}
-        y={16}
-        w={256}
-        h={68}
-        title={labels.browserTitle}
-        sub={labels.browserSub}
+      <Node
         compact
+        x={46}
+        y={12}
+        w={276}
+        h={58}
+        title={t.browserTitle}
+        sub={t.browserSub}
       />
-      <DiagramNode
-        x={34}
-        y={144}
-        w={164}
-        h={66}
-        title={labels.webTitle}
-        sub={labels.webSub}
+      <Node
         compact
+        x={160}
+        y={118}
+        w={162}
+        h={58}
+        title={t.webTitle}
+        sub={t.webSub}
       />
-      <DiagramNode
-        x={64}
-        y={274}
-        w={268}
-        h={72}
-        title={labels.apiTitle}
-        sub={labels.apiSub}
+      <Node
+        compact
+        x={46}
+        y={224}
+        w={276}
+        h={58}
+        title={t.apiTitle}
+        sub={t.apiSub}
         accent
-        compact
       />
-      <DiagramNode
+      <Node
+        compact
+        x={46}
+        y={330}
+        w={118}
+        h={58}
+        title={t.authTitle}
+        sub={t.authSub}
+      />
+      <Node
+        compact
+        x={170}
+        y={330}
+        w={152}
+        h={58}
+        title={t.dbTitle}
+        sub={t.dbSub}
+        accent
+      />
+      <Node
+        compact
         x={76}
-        y={404}
-        w={216}
-        h={68}
-        title={labels.dbTitle}
-        sub={labels.dbSub}
-        accent
-        compact
+        y={436}
+        w={174}
+        h={58}
+        title={t.obsTitle}
+        sub={t.obsSub}
       />
-      <DiagramNode
-        x={64}
-        y={528}
-        w={130}
-        h={62}
-        title={labels.authTitle}
-        sub={labels.authSub}
+      <Node
         compact
-      />
-      <DiagramNode
-        x={204}
-        y={528}
-        w={130}
-        h={62}
-        title={labels.obsTitle}
-        sub={labels.obsSub}
-        compact
-      />
-      <DiagramNode
-        x={64}
-        y={638}
-        w={260}
-        h={62}
-        title={labels.storageTitle}
-        sub={labels.storageSub}
-        compact
+        x={32}
+        y={542}
+        w={190}
+        h={58}
+        title={t.storageTitle}
+        sub={t.storageSub}
       />
     </svg>
   );
 }
 
-type EdgeLabelProps = {
-  x: number;
-  y: number;
-  text: string;
-  compact?: boolean;
+function ArrowMarker({ id }: { id: string }) {
+  return (
+    <defs>
+      <marker
+        id={id}
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path
+          d="M1 1.2 L7 4 L1 6.8"
+          fill="none"
+          stroke="var(--fg-subtle)"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </marker>
+    </defs>
+  );
+}
+
+type EdgeProps = {
+  d: string;
+  arrow: string;
+  /** Admin-only flow: the one dashed, moving line. */
+  dashed?: boolean;
 };
 
+function Edge({ d, arrow, dashed }: EdgeProps) {
+  return (
+    <path
+      d={d}
+      fill="none"
+      stroke="var(--fg-subtle)"
+      strokeWidth="1.4"
+      strokeDasharray={dashed ? "4 4" : undefined}
+      className={dashed ? "diagram-flow" : undefined}
+      markerEnd={`url(#${arrow})`}
+    />
+  );
+}
+
+type EdgeLabelProps = { x: number; y: number; text: string; compact?: boolean };
+
+/** Width of a JetBrains Mono character, relative to the font size. */
+const MONO_WIDTH = 0.6;
+
 function EdgeLabel({ x, y, text, compact }: EdgeLabelProps) {
-  const charWidth = compact ? 6.2 : 8.1;
-  const width = Math.max(compact ? 54 : 64, text.length * charWidth + 22);
-  const height = compact ? 20 : 28;
+  const fontSize = compact ? 11.2 : 13;
+  const width = text.length * fontSize * MONO_WIDTH + (compact ? 12 : 16);
+  const height = compact ? 20 : 26;
 
   return (
     <g>
@@ -456,19 +327,18 @@ function EdgeLabel({ x, y, text, compact }: EdgeLabelProps) {
         y={y - height / 2}
         width={width}
         height={height}
-        rx={compact ? 4 : 5}
+        rx={4}
         fill="var(--surface)"
         stroke="var(--border)"
         strokeWidth={1}
       />
       <text
         x={x}
-        y={y + (compact ? 3.5 : 4.5)}
+        y={y + fontSize * 0.35}
         textAnchor="middle"
         fill="var(--fg-muted)"
-        className={
-          compact ? "font-mono text-[10px]" : "font-mono text-[12.5px]"
-        }
+        fontSize={fontSize}
+        className="font-mono"
       >
         {text}
       </text>
@@ -476,7 +346,7 @@ function EdgeLabel({ x, y, text, compact }: EdgeLabelProps) {
   );
 }
 
-type DiagramNodeProps = {
+type NodeProps = {
   x: number;
   y: number;
   w: number;
@@ -487,19 +357,9 @@ type DiagramNodeProps = {
   compact?: boolean;
 };
 
-function DiagramNode({
-  x,
-  y,
-  w,
-  h,
-  title,
-  sub,
-  accent,
-  compact,
-}: DiagramNodeProps) {
+function Node({ x, y, w, h, title, sub, accent, compact }: NodeProps) {
   const cx = x + w / 2;
-  const titleY = y + h / 2 - (compact ? 4 : 6);
-  const subY = y + h / 2 + (compact ? 14 : 17);
+  const cy = y + h / 2;
 
   return (
     <g>
@@ -515,23 +375,21 @@ function DiagramNode({
       />
       <text
         x={cx}
-        y={titleY}
+        y={cy - (compact ? 4 : 5)}
         textAnchor="middle"
         fill="var(--fg)"
-        className={
-          compact
-            ? "font-mono text-[11.5px] font-semibold"
-            : "font-mono text-[15px] font-semibold"
-        }
+        fontSize={compact ? 12 : 16}
+        className="font-mono font-medium"
       >
         {title}
       </text>
       <text
         x={cx}
-        y={subY}
+        y={cy + (compact ? 14 : 17)}
         textAnchor="middle"
         fill="var(--fg-subtle)"
-        className={compact ? "font-mono text-[9.5px]" : "font-mono text-[12px]"}
+        fontSize={compact ? 11.2 : 13}
+        className="font-mono"
       >
         {sub}
       </text>
