@@ -238,7 +238,7 @@ export default async function ProjectCaseStudyPage({
                   href={`/${lang}#contact`}
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-text px-6 text-sm font-medium text-on-accent transition-[background-color,transform] duration-200 motion-safe:hover:-translate-y-px hover:bg-accent-strong dark:bg-accent dark:hover:bg-accent-strong"
                 >
-                  {dict.hero.ctaContact}
+                  {dict.caseStudy.contact}
                   <Icon name="arrowRight" size={16} />
                 </Link>
               </div>

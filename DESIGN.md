@@ -62,6 +62,12 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
   buttons, whose own hover state takes over. No glow or blend modes, and never hide
   the native cursor. It is mouse only, off under reduced motion, and hidden
   where dragging matters (`data-cursor-off`).
+- **Press feedback:** the hero buttons and the back-to-top link shrink while
+  pressed (`motion-safe:active:scale-96`, `scale-92` on round ones). Tailwind 4
+  sets `translate` and `scale`, so transition those, not `transform`.
+- **Back to top (`BackToTop.tsx`):** below `md` only, a 44px floating link that
+  appears after 1.5 screens and leaves when the footer, which has its own link,
+  comes into view.
 - **Content stays visible without JavaScript:** `.js [data-reveal]` only hides
   elements when the inline script runs and motion is allowed.
 - **Stagger discipline:** items entering the viewport together may stagger with

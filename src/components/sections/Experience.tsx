@@ -62,6 +62,11 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
                   <span className="sr-only">, </span>
                   {copy.location}
                 </p>
+                {copy.companyAbout && (
+                  <p className="mt-1 text-sm text-subtle">
+                    {copy.companyAbout}
+                  </p>
+                )}
 
                 <ul className="dash-list mt-6 space-y-3 leading-relaxed text-muted">
                   {copy.highlights.map((item) => (

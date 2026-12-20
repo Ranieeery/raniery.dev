@@ -39,7 +39,7 @@ export type Dictionary = {
     headline: string;
     location: string;
     current: string;
-    ctaContact: string;
+    ctaProjects: string;
   };
   about: {
     title: string;
@@ -53,6 +53,8 @@ export type Dictionary = {
       {
         role: string;
         company: string;
+        /** What the company does, when its name does not tell. */
+        companyAbout?: string;
         location: string;
         highlights: readonly string[];
       }
@@ -81,6 +83,7 @@ export type Dictionary = {
     tradeoffLabel: string;
     nextTitle: string;
     nextLead: string;
+    contact: string;
     diagram: {
       controlsLabel: string;
       panUp: string;

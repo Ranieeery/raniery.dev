@@ -36,10 +36,10 @@ export const en: SameShape<typeof pt> = {
   hero: {
     role: "Backend Software Engineer",
     headline:
-      "I build APIs and microservices in Go and Java, modernizing legacy systems and integrating services.",
-    location: "Brazil · Remote (UTC−3)",
+      "I build APIs and microservices in Go and Java, with a focus on architecture, performance, and large-scale systems.",
+    location: "3+ years · Brazil · Remote (UTC−3)",
     current: "Currently at Engineering",
-    ctaContact: "Get in touch",
+    ctaProjects: "View projects",
   },
   about: {
     title: "About",
@@ -63,8 +63,9 @@ export const en: SameShape<typeof pt> = {
         company: "Engineering",
         location: "São Paulo, SP (Remote)",
         highlights: [
-          "Develop REST APIs, orchestrators, and validation middlewares in Go (REST, gRPC, SOAP/WSDL, and RabbitMQ with Kong) for production services, including workloads handling up to **30M requests/day**, and modernized **22 legacy services** in UAT by fixing Dockerfiles, Helm charts, incompatible SDKs, and migrating repos to current GitLab CI/CD pipelines.",
-          "Reduced a production service's execution time from **24.7s to 844ms (−96.6%)** by diagnosing an O(n²) bottleneck on ~22k-line inputs and rewriting it in O(n), unblocking a production change that was timing out.",
+          "Cut the latency of a request with ~22k lines of input, in a production microservice, from **24.7s to 844ms (~29x faster)** by identifying an O(n²) bottleneck and rewriting it in O(n), unblocking a change that kept timing out.",
+          "Develop REST APIs, orchestrators, and middlewares in Go for production services, including workloads handling up to **30M requests/day**.",
+          "Modernized **22 legacy services** in UAT by fixing Dockerfiles, Helm charts, and incompatible SDKs and migrating repos to current GitLab CI/CD pipelines.",
           "Shipped **40+ production changes** during overnight maintenance windows with **zero rollbacks**, and handle on-call incidents within SLA with no escalations by isolating cascading failures across Kibana/Elastic logs and Grafana metrics.",
           "Traced recurring 401 errors in dev/QA via X-Kong-Request-Id to misconfigured Kong routes; fixed **5 routes** and published a **runbook** so other engineers can resolve the issue independently.",
         ],
@@ -72,6 +73,8 @@ export const en: SameShape<typeof pt> = {
       empresa1: {
         role: "Software Developer (Intern)",
         company: "Empresa 1",
+        companyAbout:
+          "Ticketing technology for public transport in over 150 cities",
         location: "Belo Horizonte, MG (Remote)",
         highlights: [
           "Collaborated on the migration of a legacy **C++ application to the web** using Spring Framework and AngularJS.",
@@ -95,7 +98,7 @@ export const en: SameShape<typeof pt> = {
     items: {
       lombada: {
         summary:
-          "Catalog and collection tracker for manga volumes published in Brazil, with an OpenAPI contract verified in CI, cookie sessions with Google sign-in, presigned R2 uploads, offline PWA, ~440 test files (Testcontainers and Playwright E2E), and OpenTelemetry + Sentry observability.",
+          "Catalog and tracker for manga published in Brazil, live in production. Spring Boot API, a bookshelf that works offline, and ~440 test files.",
         previewAlt:
           "Screenshot of the Lombada homepage showing the Brazilian manga catalog",
       },
@@ -106,11 +109,11 @@ export const en: SameShape<typeof pt> = {
       habits: {
         name: "Habits Tracker",
         summary:
-          "Full-stack monorepo (PWA and offline-first Android with SQLite and outbox sync) powered by a Hono API on Cloudflare Workers/D1, shared Zod/OpenAPI contracts, quantitative and weekly goals, push notifications, and ~90 test files.",
+          "Full-stack monorepo with a React PWA and a React Native Android app, offline-first with SQLite and outbox sync. Hono API on Cloudflare Workers/D1, shared Zod/OpenAPI contracts, quantitative and weekly goals, and push notifications.",
       },
       mnemo: {
         summary:
-          "Desktop app for organizing and watching local video libraries without moving or renaming files, with a built-in player, progress tracking, and backups. 20 releases shipped (v2.9.0) and 380+ tests across Rust and TypeScript.",
+          "Desktop app for organizing and watching local video libraries without moving or renaming files, with a built-in player, progress tracking, and backups. 19 releases shipped (v2.9.0) and 900+ tests across Rust and TypeScript.",
       },
       poseMeme: {
         summary:
@@ -128,6 +131,7 @@ export const en: SameShape<typeof pt> = {
     nextTitle: "Next step",
     nextLead:
       "Want to talk about backend architecture or explore other projects?",
+    contact: "Get in touch",
     diagram: {
       controlsLabel: "Diagram controls",
       panUp: "Pan up",
@@ -146,6 +150,7 @@ export const en: SameShape<typeof pt> = {
   skills: {
     title: "Skills",
     groups: {
+      core: "Core stack",
       languages: "Languages",
       backend: "Backend",
       databases: "Databases",
