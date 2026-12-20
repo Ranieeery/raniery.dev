@@ -8,8 +8,15 @@ export type ResumeCopy = {
   metaTitle: string;
   location: string;
   summaryTitle: string;
+  /** Section titles in the wording ATS parsers expect; the site keeps shorter ones. */
+  experienceTitle: string;
+  educationTitle: string;
+  certificatesTitle: string;
+  /** A short line about a company the reader may not know. */
+  companyAbout: Partial<Record<ExperienceId, string>>;
   summary: string;
   /** Highlights accept `**bold**`, rendered by `RichText`. */
   experience: Record<ExperienceId, readonly string[]>;
-  projects: Record<ProjectId, string>;
+  /** Only the projects listed here are printed, in `profile.ts` order. */
+  projects: Partial<Record<ProjectId, string>>;
 };

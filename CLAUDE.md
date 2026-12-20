@@ -106,8 +106,8 @@ third-party skill there too. `skills-lock.json` records where they came from.
   - Resume-only copy lives in `src/content/resume/{pt,en}.ts`; everything else
     on the resume comes from `profile.ts` and the dictionaries. The PDFs in
     `public/cv/` are generated from `/[lang]/resume`: never edit them by hand,
-    and run `npm run resume` after changing anything they show. Each has at
-    most two pages; the script fails otherwise.
+    and run `npm run resume` after changing anything they show. Each fits on
+    one page; the script fails otherwise.
 - **`pt` is the reference copy.** It is `as const satisfies Dictionary` (or
   `CaseStudyCopy`); other languages are typed `SameShape<typeof pt>`, so a
   missing key or a list with a different length fails the build. Don't loosen

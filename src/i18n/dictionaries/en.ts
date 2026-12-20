@@ -150,14 +150,13 @@ export const en: SameShape<typeof pt> = {
   skills: {
     title: "Skills",
     groups: {
-      core: "Core stack",
       languages: "Languages",
       backend: "Backend",
       databases: "Databases",
-      devops: "DevOps / Cloud",
-      messaging: "Messaging",
+      messaging: "Messaging & Integration",
+      devops: "Infrastructure & DevOps",
+      observability: "Observability & Testing",
       frontend: "Frontend",
-      tools: "Tools & Observability",
       ai: "AI / ML",
     },
   },
@@ -167,8 +166,7 @@ export const en: SameShape<typeof pt> = {
     formerly: "formerly",
     items: {
       postgrad: {
-        degree:
-          "Postgraduate Specialization (Lato Sensu) in Software Engineering",
+        degree: "Postgraduate Specialization in Software Engineering",
       },
       bachelor: { degree: "Bachelor's Degree in Computer Science" },
       technical: { degree: "Technical Degree in Electro-electronics" },
@@ -180,7 +178,7 @@ export const en: SameShape<typeof pt> = {
       { name: "Portuguese", level: "Native" },
       {
         name: "English",
-        level: "Advanced — B2 Upper (EF SET), C2 reading, C1 writing",
+        level: "B2 (EF SET)",
       },
     ],
   },

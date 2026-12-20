@@ -180,66 +180,60 @@ export type CaseStudySlug = (typeof caseStudySlugs)[number];
 
 export const skills = [
   {
-    id: "core",
-    items: [
-      "Java",
-      "Go",
-      "Spring Boot",
-      "gRPC",
-      "PostgreSQL",
-      "RabbitMQ",
-      "Kong (API Gateway)",
-      "Kubernetes",
-      "Docker",
-      "Grafana",
-      "Elastic",
-    ],
-  },
-  {
     id: "languages",
-    items: ["TypeScript", "JavaScript", "Python", "SQL", "Shell"],
+    items: ["Java", "Go", "TypeScript", "JavaScript", "Python", "SQL", "Shell"],
   },
   {
     id: "backend",
     items: [
-      "Spring Data JPA",
-      "Spring Webflux",
-      "Spring Security (JWT)",
+      "Spring Boot (Data JPA, Security/JWT, WebFlux)",
       "Hibernate",
-      "OpenAPI / Swagger",
+      "gRPC",
+      "OpenAPI",
       "Node.js",
     ],
   },
   {
     id: "databases",
-    items: ["MySQL", "Oracle", "SQLite", "MongoDB", "Redis"],
+    items: ["PostgreSQL", "MySQL", "Oracle", "SQLite", "MongoDB", "Redis"],
+  },
+  {
+    id: "messaging",
+    items: ["RabbitMQ", "Apache Kafka", "Kong (API Gateway)"],
   },
   {
     id: "devops",
-    items: ["Helm", "GitHub Actions", "GitLab CI/CD", "Maven", "GCP", "AWS"],
+    items: [
+      "Kubernetes",
+      "Docker",
+      "Helm",
+      "GitLab CI/CD",
+      "GitHub Actions",
+      "Maven",
+      "GCP",
+      "AWS",
+      "Linux",
+    ],
   },
-  { id: "messaging", items: ["Apache Kafka"] },
+  {
+    id: "observability",
+    items: [
+      "Grafana",
+      "Elasticsearch",
+      "OpenTelemetry",
+      "JUnit",
+      "Mockito",
+      "Testcontainers",
+      "Playwright",
+    ],
+  },
   {
     id: "frontend",
     items: ["Next.js", "React", "Tailwind CSS"],
   },
   {
-    id: "tools",
-    items: [
-      "JUnit",
-      "Mockito",
-      "Testcontainers",
-      "Vitest",
-      "Playwright",
-      "Flyway",
-      "Liquibase",
-      "OpenTelemetry",
-      "Linux",
-    ],
-  },
-  {
     id: "ai",
-    items: ["LLMs", "MediaPipe", "scikit-learn", "CLIP", "Claude Code"],
+    items: ["MediaPipe", "scikit-learn", "CLIP"],
   },
 ] as const satisfies readonly { id: string; items: readonly string[] }[];
 
@@ -247,6 +241,7 @@ export const education = [
   {
     id: "postgrad",
     institution: "Uniamérica Descomplica",
+    shortName: null,
     formerName: null,
     period: { start: "2026-03", end: "2027-03" },
     inProgress: true,
@@ -254,6 +249,7 @@ export const education = [
   {
     id: "bachelor",
     institution: "Uniamérica Descomplica",
+    shortName: null,
     formerName: null,
     period: { start: "2023-01", end: "2026-03" },
     inProgress: false,
@@ -261,6 +257,7 @@ export const education = [
   {
     id: "technical",
     institution: "Universidade Federal de Ciência e Inovação de Minas Gerais",
+    shortName: "UFCI/MG",
     formerName: "CEFET-MG",
     period: { start: "2018-02", end: "2021-03" },
     inProgress: false,
@@ -268,6 +265,8 @@ export const education = [
 ] as const satisfies readonly {
   id: string;
   institution: string;
+  /** Printed on the resume, where the full name takes two lines. */
+  shortName: string | null;
   formerName: string | null;
   period: Period;
   inProgress: boolean;
