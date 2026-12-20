@@ -6,6 +6,9 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 
 type HeroProps = { locale: Locale; dict: Dictionary };
 
+const iconLinkClass =
+  "inline-flex size-12 items-center justify-center rounded-full border border-line text-muted transition-[border-color,color,translate,scale] duration-150 motion-safe:hover:-translate-y-px motion-safe:active:scale-92 hover:border-fg hover:text-fg";
+
 export function Hero({ locale, dict }: HeroProps) {
   const t = dict.hero;
 
@@ -34,16 +37,16 @@ export function Hero({ locale, dict }: HeroProps) {
         <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-wrap gap-3">
             <a
-              href="#contact"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-text px-6 text-sm font-medium text-on-accent transition-[background-color,transform] duration-200 motion-safe:hover:-translate-y-px hover:bg-accent-strong dark:bg-accent dark:hover:bg-accent-strong"
+              href="#projects"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent-text px-5 text-sm font-medium sm:px-6 text-on-accent transition-[background-color,translate,scale] duration-150 motion-safe:hover:-translate-y-px motion-safe:active:scale-96 hover:bg-accent-strong dark:bg-accent dark:hover:bg-accent-strong"
             >
-              {t.ctaContact}
+              {t.ctaProjects}
               <Icon name="arrowDown" size={16} />
             </a>
             <a
               href={profile.cv[locale]}
               download
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-sm font-medium transition-[border-color,transform] duration-200 motion-safe:hover:-translate-y-px hover:border-fg"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium sm:px-6 transition-[border-color,translate,scale] duration-150 motion-safe:hover:-translate-y-px motion-safe:active:scale-96 hover:border-fg"
             >
               {dict.common.downloadCv}
               <Icon name="download" size={16} />
@@ -55,13 +58,23 @@ export function Hero({ locale, dict }: HeroProps) {
                     href={link.href}
                     newTabHint={dict.a11y.opensInNewTab}
                     title={link.label}
-                    className="inline-flex size-12 items-center justify-center rounded-full border border-line text-muted transition-[border-color,color,transform] duration-200 motion-safe:hover:-translate-y-px hover:border-fg hover:text-fg"
+                    className={iconLinkClass}
                   >
                     <Icon name={link.id} size={18} />
                     <span className="sr-only">{link.label}</span>
                   </ExternalLink>
                 </li>
               ))}
+              <li>
+                <a
+                  href={`mailto:${profile.email}`}
+                  title={dict.contact.emailLabel}
+                  className={iconLinkClass}
+                >
+                  <Icon name="mail" size={18} />
+                  <span className="sr-only">{dict.contact.emailLabel}</span>
+                </a>
+              </li>
             </ul>
           </div>
 
