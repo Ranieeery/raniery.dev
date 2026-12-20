@@ -29,7 +29,7 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
             >
               <span
                 aria-hidden
-                className={`absolute top-[0.55rem] -left-7 size-[9px] rounded-full sm:-left-9 ${
+                className={`absolute top-[0.55rem] -left-7 size-2.25 rounded-full sm:-left-9 ${
                   isCurrent ? "neon-dot" : "border border-subtle bg-bg"
                 }`}
               />
@@ -46,9 +46,9 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
                     <ExternalLink
                       href={job.site}
                       newTabHint={dict.a11y.opensInNewTab}
-                      className="link-underline hit-area inline-flex items-center gap-1 font-medium text-fg transition-colors duration-200 hover:text-accent-text"
+                      className="hit-area inline-flex items-center gap-1 font-medium text-fg transition-colors duration-200 hover:text-accent-text"
                     >
-                      {copy.company}
+                      <span className="link-underline">{copy.company}</span>
                       <Icon
                         name="arrowUpRight"
                         size={14}

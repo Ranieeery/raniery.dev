@@ -41,7 +41,7 @@ export type Period = { start: string; end: string | null };
 export const experience = [
   {
     id: "engineering",
-    site: null,
+    site: "https://www.engdb.com.br/",
     period: { start: "2025-03", end: null },
     stack: [
       "Go",

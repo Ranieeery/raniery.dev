@@ -80,6 +80,8 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
 
 ## Visual components
 
+- **Site icon (`icon.svg`, `apple-icon.tsx`):** `<R`, the opening of the
+  `<Raniery>` logo, drawn as paths so it stays legible at 16px.
 - **Icons (`src/components/ui/Icon.tsx`):** inline SVGs only (`strokeWidth={1.6}`).
   No icon fonts or external icon CDNs. Decorative icons carry `aria-hidden`.
 - **Safari-style preview (`src/components/ui/BrowserPreview.tsx`):**
