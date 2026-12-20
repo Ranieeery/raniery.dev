@@ -87,9 +87,11 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
   - Screenshots must not include a scrollbar or its gutter: macOS overlays it.
   - Toolbar controls are non-interactive `<span>` elements so the whole preview
     can safely live inside a `<Link>` without nesting interactive elements.
-  - Swaps light and dark captures instantaneously via CSS (`dark:hidden` /
-    `dark:block`), using statically imported 2× Retina PNGs from `src/assets/`
-    with `quality={95}` (`images.qualities` in `next.config.ts`).
+  - Swaps light and dark captures via CSS (`dark:hidden` / `dark:block`), using
+    statically imported 2× Retina PNGs from `src/assets/` with `quality={95}`
+    (`images.qualities` in `next.config.ts`). Both stay lazy, never preloaded,
+    so only the current theme is downloaded. `sizes` must match the rendered
+    width.
 - **Architecture diagrams (`LombadaDiagram.tsx` + `DiagramViewer.tsx`):**
   - Responsive dual SVG: spacious horizontal flowchart on `md+`, dedicated
     vertical flowchart on mobile, styled exclusively via CSS variables.

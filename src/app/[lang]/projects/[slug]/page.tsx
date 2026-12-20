@@ -126,8 +126,7 @@ export default async function ProjectCaseStudyPage({
                     alt={
                       dict.projects.items[project.id].previewAlt ?? study.title
                     }
-                    sizes="(min-width: 1152px) 1200px, 100vw"
-                    priority
+                    sizes="(min-width: 1152px) 1088px, 100vw"
                   />
                 </div>
               )}

@@ -7,14 +7,14 @@ type BrowserPreviewProps = {
   darkSrc: StaticImageData;
   alt: string;
   sizes: string;
-  priority?: boolean;
 };
 
 /**
  * macOS Safari window (single-tab toolbar) framing theme-aware screenshots
- * that swap via CSS. Toolbar controls are non-interactive spans, so the
- * preview can sit inside a link. Container queries drop the secondary buttons
- * when the window is narrow, as Safari does.
+ * that swap via CSS. Both stay lazy, never preloaded: the browser skips the
+ * hidden one, so only the current theme is downloaded. Toolbar controls are
+ * non-interactive spans, so the preview can sit inside a link. Container
+ * queries drop the secondary buttons when the window is narrow, as Safari does.
  */
 export function BrowserPreview({
   url,
@@ -22,7 +22,6 @@ export function BrowserPreview({
   darkSrc,
   alt,
   sizes,
-  priority = false,
 }: BrowserPreviewProps) {
   const host = new URL(url).host;
 
@@ -101,7 +100,6 @@ export function BrowserPreview({
           alt={alt}
           quality={95}
           sizes={sizes}
-          preload={priority}
           className="block h-auto w-full transition-transform duration-300 ease-out-soft motion-safe:group-hover:scale-[1.015] dark:hidden"
         />
         <Image
@@ -109,7 +107,6 @@ export function BrowserPreview({
           alt={alt}
           quality={95}
           sizes={sizes}
-          preload={priority}
           className="hidden h-auto w-full transition-transform duration-300 ease-out-soft motion-safe:group-hover:scale-[1.015] dark:block"
         />
       </div>

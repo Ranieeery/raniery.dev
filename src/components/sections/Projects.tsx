@@ -91,7 +91,7 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
                   lightSrc={project.preview.light}
                   darkSrc={project.preview.dark}
                   alt={copy.previewAlt ?? name}
-                  sizes="(min-width: 1024px) 760px, 100vw"
+                  sizes="(min-width: 1024px) 460px, 100vw"
                 />
               </Link>
             )}
