@@ -15,14 +15,15 @@ npm install
 npm run dev
 ```
 
-| Script                 | What it does               |
-| ---------------------- | -------------------------- |
-| `npm run dev`          | Development server         |
-| `npm run build`        | Production build           |
-| `npm run start`        | Serve the production build |
-| `npm run lint`         | ESLint                     |
-| `npm run format`       | Format with Prettier       |
-| `npm run format:check` | Check formatting           |
+| Script                 | What it does                         |
+| ---------------------- | ------------------------------------ |
+| `npm run dev`          | Development server                   |
+| `npm run build`        | Production build                     |
+| `npm run start`        | Serve the production build           |
+| `npm run resume`       | Build and regenerate the resume PDFs |
+| `npm run lint`         | ESLint                               |
+| `npm run format`       | Format with Prettier                 |
+| `npm run format:check` | Check formatting                     |
 
 ## Editing content
 
@@ -33,7 +34,8 @@ npm run dev
   `/[lang]/projects/[slug]`).
 - **Screenshots:** `src/assets/` (statically imported for automatic cache
   busting).
-- **Resumes:** `public/cv/`.
+- **Resumes:** `src/content/resume/pt.ts` and `en.ts`, plus the shared data. Run
+  `npm run resume` to regenerate the PDFs in `public/cv/` (needs Chrome or Edge).
 - **Design & tokens:** `DESIGN.md`, `src/app/globals.css`, and
   `src/lib/theme-colors.ts`.
 

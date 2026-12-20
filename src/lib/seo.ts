@@ -31,6 +31,8 @@ type BuildMetadataOptions = {
   title?: string;
   description?: string;
   type?: "profile" | "article";
+  /** `false` keeps the page out of search engines. */
+  index?: boolean;
 };
 
 export function buildMetadata(
@@ -73,7 +75,7 @@ export function buildMetadata(
           },
         }
       : {}),
-    robots: { index: true, follow: true },
+    robots: { index: options.index ?? true, follow: true },
   };
 }
 
