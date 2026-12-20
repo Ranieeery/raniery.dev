@@ -150,14 +150,13 @@ export const pt = {
   skills: {
     title: "Habilidades",
     groups: {
-      core: "Stack principal",
       languages: "Linguagens",
       backend: "Back-end",
       databases: "Bancos de dados",
-      devops: "DevOps / Cloud",
-      messaging: "Mensageria",
+      messaging: "Mensageria e integração",
+      devops: "Infra e DevOps",
+      observability: "Observabilidade e testes",
       frontend: "Front-end",
-      tools: "Ferramentas e observabilidade",
       ai: "IA / ML",
     },
   },
@@ -167,7 +166,7 @@ export const pt = {
     formerly: "antigo",
     items: {
       postgrad: {
-        degree: "Pós-graduação Lato Sensu em Engenharia de Software",
+        degree: "Pós-graduação em Engenharia de Software",
       },
       bachelor: { degree: "Bacharelado em Ciência da Computação" },
       technical: { degree: "Técnico em Eletroeletrônica" },
@@ -179,7 +178,7 @@ export const pt = {
       { name: "Português", level: "Nativo" },
       {
         name: "Inglês",
-        level: "Avançado — B2 Upper (EF SET), C2 em leitura, C1 em escrita",
+        level: "B2 (EF SET)",
       },
     ],
   },

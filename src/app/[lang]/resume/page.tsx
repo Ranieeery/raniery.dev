@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "@/components/ui/ExternalLink";
@@ -36,6 +37,24 @@ export async function generateMetadata({
   });
 }
 
+/**
+ * Static Inter, only here: Chrome prints the site's variable Inter as Type3
+ * glyphs, which some ATS parsers fail to read.
+ */
+const resumeFont = localFont({
+  src: [
+    {
+      path: "../../../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../../../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+      weight: "700",
+    },
+  ],
+  display: "swap",
+});
+
 /** Links are printed, so they show the address itself. */
 function displayUrl(url: string): string {
   return url.replace(/^https:\/\/(www\.)?/, "");
@@ -56,7 +75,11 @@ export default async function ResumePage({
   ];
 
   return (
-    <main id="main" tabIndex={-1} className="resume outline-none">
+    <main
+      id="main"
+      tabIndex={-1}
+      className={`resume outline-none ${resumeFont.className}`}
+    >
       <header className="text-center">
         <h1 className="text-[1.7em] leading-tight font-bold">{profile.name}</h1>
         <p>
@@ -85,8 +108,8 @@ export default async function ResumePage({
         <p>{resume.summary}</p>
       </ResumeSection>
 
-      <ResumeSection title={dict.experience.title}>
-        <div className="space-y-[0.8em]">
+      <ResumeSection title={resume.experienceTitle}>
+        <div className="space-y-[0.6em]">
           {experience.map((job) => {
             const copy = dict.experience.items[job.id];
 
@@ -97,8 +120,16 @@ export default async function ResumePage({
                   period={formatPeriod(job.period, lang, dict.common.present)}
                 />
                 <p>
-                  {copy.company} – {copy.location}
-                  {copy.companyAbout && ` – ${copy.companyAbout}`}
+                  <ExternalLink
+                    href={job.site}
+                    newTabHint={newTabHint}
+                    className="hit-area underline"
+                  >
+                    {copy.company}
+                  </ExternalLink>
+                  {` – ${copy.location}`}
+                  {resume.companyAbout[job.id] &&
+                    ` – ${resume.companyAbout[job.id]}`}
                 </p>
                 <ul className="mt-[0.2em] list-['-_'] space-y-[0.15em] pl-[0.6em]">
                   {resume.experience[job.id].map((item) => (
@@ -107,10 +138,6 @@ export default async function ResumePage({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-[0.2em] text-left">
-                  <strong>{dict.common.stackLabel}:</strong>{" "}
-                  {job.stack.join(", ")}
-                </p>
               </article>
             );
           })}
@@ -118,23 +145,20 @@ export default async function ResumePage({
       </ResumeSection>
 
       <ResumeSection title={dict.projects.title}>
-        <div className="space-y-[0.8em]">
+        <div className="space-y-[0.6em]">
           {projects.map((project) => {
+            const text = resume.projects[project.id];
+            if (!text) return null;
             const name = project.name ?? dict.projects.items[project.id].name;
             const href = project.site ?? project.repo;
 
             return (
               <article key={project.id} className="break-inside-avoid">
-                <h3 className="font-bold">{name}</h3>
-                <p>{resume.projects[project.id]}</p>
-                <p className="text-left">
-                  <strong>{dict.common.stackLabel}:</strong>{" "}
-                  {project.stack.join(", ")}
-                </p>
-                <p>
-                  <strong>
-                    {project.site ? dict.projects.site : dict.projects.repo}:
-                  </strong>{" "}
+                <div className="flex flex-wrap justify-between gap-x-[1em]">
+                  <h3 className="font-bold">
+                    {name}
+                    <TextSeparator />
+                  </h3>
                   <ExternalLink
                     href={href}
                     newTabHint={newTabHint}
@@ -142,6 +166,11 @@ export default async function ResumePage({
                   >
                     {displayUrl(href)}
                   </ExternalLink>
+                </div>
+                <p>{text}</p>
+                <p className="text-left">
+                  <strong>{`${dict.common.stackLabel}: `}</strong>
+                  {project.stack.join(", ")}
                 </p>
               </article>
             );
@@ -153,50 +182,44 @@ export default async function ResumePage({
         <ul className="text-left">
           {skills.map((group) => (
             <li key={group.id}>
-              <strong>{dict.skills.groups[group.id]}:</strong>{" "}
+              <strong>{`${dict.skills.groups[group.id]}: `}</strong>
               {group.items.join(", ")}
             </li>
           ))}
         </ul>
       </ResumeSection>
 
-      <ResumeSection title={dict.education.title}>
-        <div className="space-y-[0.5em]">
+      <ResumeSection title={resume.educationTitle}>
+        <ul className="text-left">
           {education.map((item) => (
-            <article key={item.id} className="break-inside-avoid">
-              <EntryHeading
-                title={
-                  item.formerName
-                    ? `${item.institution} (${dict.education.formerly} ${item.formerName})`
-                    : item.institution
-                }
-                period={formatPeriod(item.period, lang, dict.common.present)}
-              />
-              <p>
-                {dict.education.items[item.id].degree}
-                {item.inProgress && ` – ${dict.education.inProgress}`}
-              </p>
-            </article>
-          ))}
-        </div>
-      </ResumeSection>
-
-      <ResumeSection title={dict.education.certificatesTitle}>
-        <ul className="list-['-_'] pl-[0.6em] text-left">
-          {[...certificates, ...dict.education.certificates].map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </ResumeSection>
-
-      <ResumeSection title={dict.education.languagesTitle}>
-        <ul className="list-['-_'] pl-[0.6em] text-left">
-          {dict.education.languages.map((language) => (
-            <li key={language.name}>
-              {language.name}: {language.level}
+            <li key={item.id} className="flex justify-between gap-x-[1em]">
+              <span>
+                <strong>{dict.education.items[item.id].degree}</strong>
+                {` – ${item.shortName ?? item.institution}`}
+                {item.formerName &&
+                  ` (${dict.education.formerly} ${item.formerName})`}
+                <TextSeparator />
+              </span>
+              <span className="shrink-0 font-bold">
+                {formatPeriod(item.period, lang, dict.common.present)}
+              </span>
             </li>
           ))}
         </ul>
+      </ResumeSection>
+
+      <ResumeSection title={resume.certificatesTitle}>
+        <p className="text-left">
+          {[...certificates, ...dict.education.certificates].join(" | ")}
+        </p>
+      </ResumeSection>
+
+      <ResumeSection title={dict.education.languagesTitle}>
+        <p className="text-left">
+          {dict.education.languages
+            .map((language) => `${language.name}: ${language.level}`)
+            .join(" | ")}
+        </p>
       </ResumeSection>
     </main>
   );
@@ -210,8 +233,8 @@ function ResumeSection({
   children: ReactNode;
 }) {
   return (
-    <section className="mt-[1em]">
-      <h2 className="mb-[0.4em] border-b-2 border-fg text-center font-bold uppercase">
+    <section className="mt-[0.6em]">
+      <h2 className="mb-[0.25em] border-b-2 border-fg text-center font-bold uppercase">
         {title}
       </h2>
       {children}
@@ -222,8 +245,24 @@ function ResumeSection({
 function EntryHeading({ title, period }: { title: string; period: string }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-[1em] font-bold">
-      <h3>{title}</h3>
+      <h3>
+        {title}
+        <TextSeparator />
+      </h3>
       <p>{period}</p>
     </div>
+  );
+}
+
+/**
+ * Invisible on paper. Keeps a heading apart from what sits at the other end of
+ * its line (a period, a link) in the PDF's text, which ATS parsers read. The
+ * no-break space survives at the end of the line, where a plain one collapses.
+ */
+function TextSeparator() {
+  return (
+    <span aria-hidden="true" className="text-transparent">
+      {" |\u00a0"}
+    </span>
   );
 }
