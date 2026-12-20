@@ -15,7 +15,7 @@ export function ExternalLink({
   return (
     <a target="_blank" rel="noopener noreferrer" {...props}>
       {children}
-      <span className="sr-only"> {newTabHint}</span>
+      <span className="sr-only print:hidden"> {newTabHint}</span>
     </a>
   );
 }

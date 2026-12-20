@@ -11,6 +11,7 @@ Guidance for coding agents working in this repository.
 npm run dev            # dev server, http://localhost:3000
 npm run build          # production build (also generates route types)
 npm run start          # serve the production build
+npm run resume         # build, then print /[lang]/resume to public/cv/*.pdf
 npm run lint           # ESLint
 npm run format         # Prettier write
 npm run format:check   # Prettier check
@@ -28,7 +29,7 @@ steps by hand:
 | Skill            | When                                                           |
 | ---------------- | -------------------------------------------------------------- |
 | `verify`         | Before calling any change done (the definition of done below). |
-| `cv-sync`        | A CV in `public/cv/` changed, or comparing it with the site.   |
+| `cv-sync`        | Comparing the site with the resume copy or with another CV.    |
 | `add-project`    | Adding, editing or removing a project.                         |
 | `add-case-study` | Writing a case study page for a project.                       |
 | `add-section`    | Adding a new page section.                                     |
@@ -102,6 +103,11 @@ third-party skill there too. `skills-lock.json` records where they came from.
   - Long-form case studies live in `src/content/case-studies/<slug>/{pt,en}.ts`
     and are registered in `case-studies/index.ts`, keyed by `CaseStudySlug`
     derived from `profile.ts`.
+  - Resume-only copy lives in `src/content/resume/{pt,en}.ts`; everything else
+    on the resume comes from `profile.ts` and the dictionaries. The PDFs in
+    `public/cv/` are generated from `/[lang]/resume`: never edit them by hand,
+    and run `npm run resume` after changing anything they show. Each has at
+    most two pages; the script fails otherwise.
 - **`pt` is the reference copy.** It is `as const satisfies Dictionary` (or
   `CaseStudyCopy`); other languages are typed `SameShape<typeof pt>`, so a
   missing key or a list with a different length fails the build. Don't loosen
@@ -141,7 +147,8 @@ third-party skill there too. `skills-lock.json` records where they came from.
 - **Metadata & sitemap:** every page must go through `buildMetadata(locale,
 dict, { path, ... })` in `src/lib/seo.ts` (which handles canonical,
   `hreflang`, Open Graph, and Twitter cards) and be registered in
-  `src/app/sitemap.ts`. Use `personJsonLd` on home and `articleJsonLd` on case
+  `src/app/sitemap.ts`. The exception is `/[lang]/resume`, which is unlinked,
+  passes `index: false` and stays out of the sitemap. Use `personJsonLd` on home and `articleJsonLd` on case
   study pages.
 
 ## Code conventions

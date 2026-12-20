@@ -63,7 +63,7 @@ export default async function RootLayout({
       <body id="top" className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 print:hidden"
         >
           {dict.a11y.skipToContent}
         </a>
