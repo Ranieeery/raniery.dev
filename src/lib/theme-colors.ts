@@ -6,6 +6,8 @@
 export const themeColors = {
   accent: "#6257e0",
   onAccent: "#ffffff",
+  /** Bracket of the `<R` icon; has no CSS token. */
+  accentTint: "#cdc8ff",
   light: { background: "#fcfcff" },
   dark: {
     background: "#171627",

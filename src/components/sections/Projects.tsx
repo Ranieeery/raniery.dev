@@ -39,9 +39,9 @@ export function Projects({ locale, dict, index }: ProjectsProps) {
               <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
                 <Link
                   href={caseHref}
-                  className="link-underline hit-area transition-colors duration-200 hover:text-accent-text"
+                  className="hit-area transition-colors duration-200 hover:text-accent-text"
                 >
-                  {name}
+                  <span className="link-underline">{name}</span>
                 </Link>
               </h3>
               <p className="mt-3 leading-relaxed text-muted">{copy.summary}</p>

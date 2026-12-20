@@ -125,7 +125,10 @@
 }
 
 @layer components {
-  /* Underline that draws in from the left on hover. */
+  /*
+   * Underline that draws in from the left on hover. Put it on a <span> inside
+   * the link: a `transition-*` utility on the same element would cancel it.
+   */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
