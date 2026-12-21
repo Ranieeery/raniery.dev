@@ -12,6 +12,7 @@ npm run dev            # dev server, http://localhost:3000
 npm run build          # production build (also generates route types)
 npm run start          # serve the production build
 npm run resume         # build, then print /[lang]/resume to public/cv/*.pdf
+npm run resume:docx    # write the resume as .docx to out/cv/ (local only)
 npm run lint           # ESLint
 npm run format         # Prettier write
 npm run format:check   # Prettier check
