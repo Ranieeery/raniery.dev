@@ -15,15 +15,16 @@ npm install
 npm run dev
 ```
 
-| Script                 | What it does                         |
-| ---------------------- | ------------------------------------ |
-| `npm run dev`          | Development server                   |
-| `npm run build`        | Production build                     |
-| `npm run start`        | Serve the production build           |
-| `npm run resume`       | Build and regenerate the resume PDFs |
-| `npm run lint`         | ESLint                               |
-| `npm run format`       | Format with Prettier                 |
-| `npm run format:check` | Check formatting                     |
+| Script                 | What it does                                                  |
+| ---------------------- | ------------------------------------------------------------- |
+| `npm run dev`          | Development server                                            |
+| `npm run build`        | Production build                                              |
+| `npm run start`        | Serve the production build                                    |
+| `npm run resume`       | Build and regenerate the resume PDFs                          |
+| `npm run resume:docx`  | Write the resume as .docx to `out/cv/` (local, not committed) |
+| `npm run lint`         | ESLint                                                        |
+| `npm run format`       | Format with Prettier                                          |
+| `npm run format:check` | Check formatting                                              |
 
 ## Editing content
 
@@ -36,6 +37,8 @@ npm run dev
   busting).
 - **Resumes:** `src/content/resume/pt.ts` and `en.ts`, plus the shared data. Run
   `npm run resume` to regenerate the PDFs in `public/cv/` (needs Chrome or Edge).
+  For a form that asks for Word, `npm run resume:docx` writes the same content to
+  `out/cv/`, which Git ignores.
 - **Design & tokens:** `DESIGN.md`, `src/app/globals.css`, and
   `src/lib/theme-colors.ts`.
 
