@@ -15,7 +15,7 @@ Fix only if the user asks.
    values that are string literals. Allowed: brand/proper names coming from
    `profile.ts`, punctuation and separators (`—`, `·`).
 2. **Language drift.** Keys and list lengths are enforced by the types, so
-   compare meaning only, in the dictionaries and in
+   compare meaning only, in the dictionaries, in `src/content/resume/` and in
    `src/content/case-studies/*/`: same order, same labels, and no sentence in
    one language without a counterpart in the other.
 3. **Duplicated content.** Facts repeated in both dictionaries that belong in

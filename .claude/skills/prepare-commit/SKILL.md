@@ -1,9 +1,9 @@
 ---
-name: ship
+name: prepare-commit
 description: Prepare the working tree for the owner to commit - pick the Conventional Commit type, bump the version with npm version, and write the commit message. Use when asked for a "commit message", to "bump the version" or to "prepare the release".
 ---
 
-# Ship (prepare the commit)
+# Prepare the commit
 
 Stop at the commit message unless the user asked to commit or push. Those
 commands always prompt the owner (`permissions.ask`), and that prompt is the
