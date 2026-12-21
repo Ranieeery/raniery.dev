@@ -117,7 +117,6 @@ export type Dictionary = {
     copyEmail: string;
     copied: string;
     copyFailed: string;
-    details: readonly { label: string; value: string }[];
   };
   notFound: { title: string; lead: string; backHome: string };
   footer: { note: string; sourceCode: string };

@@ -41,9 +41,10 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
 
 - **One code-themed accent only:** `<Raniery>` / `</Raniery>` in
   `src/components/ui/Logo.tsx`. Do not add other code-style decorations.
-- **One restrained glow accent only:** `.neon-dot` (accent halo), used solely
-  for the current company indicator in the Hero and the ongoing role marker on
-  the Experience timeline.
+- **No glow:** the current company is marked by `.current-dot`, a solid accent
+  dot with a crisp translucent ring, in the Hero and on the Experience timeline
+  only. It pulses softly in the Hero (`.current-dot-live`) and stays still on
+  the timeline, next to text people are reading.
 - **Avoid generic AI-generated aesthetics:**
   - no gradient blobs or glassmorphism
   - no typewriter text or "Hi, I'm X" hero
@@ -59,7 +60,8 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
   reduced motion.
 - **Cursor follower (`CursorFollower.tsx`):** a 20px `fg` ball trails the
   native cursor, stretches with its speed, and shrinks away over links and
-  buttons, whose own hover state takes over. No glow or blend modes, and never hide
+  buttons, whose own hover state takes over, and while a mouse button is held,
+  so it never covers text being selected. No glow or blend modes, and never hide
   the native cursor. It is mouse only, off under reduced motion, and hidden
   where dragging matters (`data-cursor-off`).
 - **Press feedback:** the hero buttons and the back-to-top link shrink while
@@ -77,6 +79,11 @@ Visual system, layout, motion, and component patterns for `raniery.dev`.
   (`ReadingProgress.tsx` hairline bar pinned to the header,
   `ExperienceTimeline.tsx` vertical accent fill) update `style.transform`
   directly via `ref` inside `requestAnimationFrame` with passive listeners.
+- **Timeline dots:** a past role's dot turns solid `accent` when the fill
+  reaches it and goes back to an outline on the way up. No ring: that marks the
+  current role only. Under reduced motion every dot is lit.
+- **Scrollbar:** the native one, always visible, in theme colors
+  (`scrollbar-color`). Never hide it or replace it with a custom one.
 
 ## Visual components
 

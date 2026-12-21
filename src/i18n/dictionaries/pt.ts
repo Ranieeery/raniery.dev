@@ -44,9 +44,8 @@ export const pt = {
   about: {
     title: "Sobre",
     paragraphs: [
-      "Engenheiro de software back-end com mais de 3 anos de experiência em Java e Go, desenvolvendo e integrando microsserviços via REST, gRPC, SOAP e mensageria (RabbitMQ), com Kong como API Gateway em Kubernetes.",
-      "No dia a dia, desenvolvo microsserviços, uso observabilidade (Grafana, Kibana/Elastic) para investigar e corrigir bugs em testes e produção, e participo de plantões para aplicação de mudanças. Fora do trabalho, estudo System Design e IA generativa, e construo e mantenho projetos próprios em produção.",
-      "Aberto a posições remotas (Brasil ou exterior) de engenharia back-end onde eu possa lidar com grandes sistemas, arquitetura, performance e aplicações com IA.",
+      "Engenheiro de software back-end em Java e Go. Desenvolvo e integro microsserviços via REST, gRPC, SOAP e RabbitMQ, com Kong e Kubernetes, e participo do plantão que os mantém em produção.",
+      "Fora do trabalho, estudo System Design e IA generativa e mantenho projetos próprios em produção. Aberto a posições remotas de back-end, no Brasil ou no exterior, com foco em sistemas de grande escala, arquitetura, performance e aplicações com IA.",
     ],
     facts: [
       { label: "Foco", value: "Back-end · Java · Go" },
@@ -65,7 +64,7 @@ export const pt = {
         highlights: [
           "Reduzi a latência de uma requisição com entrada de ~22 mil linhas, em um microsserviço em produção, de **24,7s para 844ms (~29x mais rápida)**, ao identificar um gargalo O(n²) e reescrevê-lo em O(n), desbloqueando uma mudança que estourava o timeout.",
           "Desenvolvo APIs REST, orquestradores e middlewares em Go para serviços em produção, incluindo fluxos com até **30 milhões de requisições/dia**.",
-          "Modernizei **22 serviços legados** em UAT, corrigindo Dockerfiles, Helm charts e SDKs incompatíveis e migrando pipelines para o GitLab atual.",
+          "Modernizei **22 serviços legados** até produção, validando em UAT, corrigindo Dockerfiles, Helm charts e SDKs incompatíveis e migrando seus pipelines do GitLab próprio da empresa para o GitLab.com.",
           "Apliquei **mais de 40 mudanças em produção** em janelas noturnas com **zero rollbacks** e atuo no plantão resolvendo incidentes dentro do SLA e sem escalações, isolando falhas em cascata com Kibana/Elastic e Grafana.",
           "Rastreei erros 401 recorrentes em dev/QA via X-Kong-Request-Id até rotas mal configuradas no Kong; corrigi **5 rotas** e publiquei um **runbook** para que outros engenheiros resolvam o problema de forma autônoma.",
         ],
@@ -77,10 +76,10 @@ export const pt = {
           "Tecnologia de bilhetagem para transporte público em mais de 150 cidades",
         location: "Belo Horizonte, MG (Remoto)",
         highlights: [
-          "Migração de uma aplicação legada em **C++ para a web** utilizando Spring Framework e AngularJS.",
-          "Criação e otimização de consultas SQL em bancos de dados relacionais, reduzindo o tempo de resposta em **30%**.",
-          "Implementação de APIs REST com Spring e Hibernate, integrando sistemas internos de maneira eficiente.",
-          "Automação de builds com Maven e migrações de banco com Liquibase, assegurando um CI/CD consistente.",
+          "Migrei relatórios de uma aplicação desktop legada em **C++** para o web app da empresa (Spring e AngularJS), dando aos clientes acesso pelo navegador.",
+          "Reduzi em **30%** o tempo da consulta SQL de um relatório que estourava o timeout, viabilizando sua geração.",
+          "Implementei APIs REST com Spring e Hibernate para integrar sistemas internos.",
+          "Automatizei builds com Maven e migrações de banco com Liquibase.",
         ],
       },
     },
@@ -189,11 +188,6 @@ export const pt = {
     copyEmail: "Copiar e-mail",
     copied: "Copiado",
     copyFailed: "Não foi possível copiar",
-    details: [
-      { label: "Interesse", value: "Engenharia back-end e IA" },
-      { label: "Modelo", value: "Remoto · Brasil e exterior" },
-      { label: "Fuso", value: "UTC−3" },
-    ],
   },
   notFound: {
     title: "Página não encontrada",

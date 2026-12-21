@@ -78,6 +78,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    scrollbar-color: var(--fg-subtle) var(--bg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -195,16 +196,17 @@
     color: var(--border);
   }
 
-  /*
-   * The one deliberate exception to "no glow": the dot next to the current
-   * company gets a neon halo in the accent hue.
-   */
-  .neon-dot {
-    background-color: var(--accent-strong);
-    box-shadow:
-      0 0 2px 0.5px var(--accent),
-      0 0 6px 1px color-mix(in hsl, var(--accent) 80%, transparent),
-      0 0 12px 3px color-mix(in hsl, var(--accent) 45%, transparent);
+  /* Marks the current company: a solid dot with a crisp ring, never a blur. */
+  .current-dot {
+    --ring: 4px;
+    background-color: var(--accent);
+    box-shadow: 0 0 0 var(--ring)
+      color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  /* Smaller, and pulses like a status light (see the motion rules below). */
+  .current-dot-live {
+    --ring: 3px;
   }
 }
 
@@ -266,8 +268,8 @@
     animation-delay: 240ms;
   }
 
-  .neon-dot {
-    animation: neon-pulse 2.4s ease-in-out infinite;
+  .current-dot-live {
+    animation: status-pulse 2.4s ease-in-out infinite;
   }
 
   .diagram-flow {
@@ -341,7 +343,7 @@ html:has(dialog:modal) {
   }
 }
 
-@keyframes neon-pulse {
+@keyframes status-pulse {
   50% {
     opacity: 0.65;
   }

@@ -12,9 +12,9 @@ type State = "hidden" | "ball" | "shrunk";
 
 /**
  * Ball that trails the native cursor and stretches with its speed. It shrinks
- * away over links and buttons so it never covers their label. Purely
- * decorative: mouse only, off under reduced motion, and hidden inside
- * `[data-cursor-off]`.
+ * away over links and buttons so it never covers their label, and while a mouse
+ * button is held so it never covers text being selected. Purely decorative:
+ * mouse only, off under reduced motion, and hidden inside `[data-cursor-off]`.
  */
 export function CursorFollower() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,7 +68,9 @@ export function CursorFollower() {
 
       const element = event.target instanceof Element ? event.target : null;
       if (element?.closest("[data-cursor-off]")) setState("hidden");
-      else setState(element?.closest("a, button") ? "shrunk" : "ball");
+      else if (event.buttons || element?.closest("a, button"))
+        setState("shrunk");
+      else setState("ball");
 
       if (!frame) {
         previous = performance.now();
@@ -76,17 +78,24 @@ export function CursorFollower() {
       }
     }
 
+    // Shrinks before the drag starts; the next move after release restores it.
+    function onPointerDown() {
+      if (root!.dataset.state === "ball") setState("shrunk");
+    }
+
     function hide() {
       setState("hidden");
     }
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", hide);
     enabled.addEventListener("change", hide);
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
       document.documentElement.removeEventListener("pointerleave", hide);
       enabled.removeEventListener("change", hide);
     };
