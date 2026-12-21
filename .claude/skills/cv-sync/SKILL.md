@@ -25,7 +25,7 @@ titles) go in `src/content/profile.ts`.
 3. Build a diff list per section (hero, about, experience, projects, skills,
    education, certificates, languages): what the CV says vs. what the site
    says. Include facts that only one side has, and differences between the
-   two CVs.
+   resume copy and a CV the owner provided.
 4. Ask the owner about every divergence, grouped by section, and wait for the
    answer. Never settle one yourself, and never delete a fact because the other
    side lacks it. Wording that means the same is not a divergence.

@@ -35,16 +35,18 @@ steps by hand:
 | `add-case-study` | Writing a case study page for a project.                       |
 | `add-section`    | Adding a new page section.                                     |
 | `i18n-audit`     | Checking hard-coded text, pt/en drift and wording rules.       |
-| `ship`           | Picking the version bump and writing the commit message.       |
+| `prepare-commit` | Picking the version bump and writing the commit message.       |
 
 A `Stop` hook in `.claude/settings.json` runs Prettier at the end of each turn,
 and GitHub Actions (`.github/workflows/ci.yml`) runs lint, format check and
 build on every push.
 
 Third-party skills (`frontend-design`, `web-design-guidelines`,
-`playwright-cli`, `vercel-react-best-practices`) are kept as published
-upstream and excluded from Prettier in `.prettierignore`; add any new
-third-party skill there too. `skills-lock.json` records where they came from.
+`playwright-cli`, `vercel-react-best-practices`) are excluded from Prettier in
+`.prettierignore`; add any new third-party skill there too. They are kept as
+published upstream, except `web-design-guidelines`, which reads a local copy of
+the rules (`guidelines.md`) instead of fetching them. `skills-lock.json` records
+the source of `vercel-react-best-practices` only.
 
 ## Git
 
@@ -52,6 +54,23 @@ third-party skill there too. `skills-lock.json` records where they came from.
   (`permissions.ask` in `.claude/settings.json`); that prompt is the approval
   for that one action. Never work around it. By default, leave changes in the
   working tree. Never merge PRs.
+- Work on `dev` and open PRs from `dev` to `main`. The owner squash-merges, so
+  `dev` must be brought up to date after each merge. Before starting work and
+  before opening a PR, compare it with `main`:
+
+  ```bash
+  git fetch --prune origin
+  git merge-tree --write-tree origin/main dev   # what merging dev would produce
+  git rev-parse "origin/main^{tree}"            # what main has now
+  ```
+
+  - **Same hash:** `dev` has nothing that `main` lacks. Restart it with
+    `git switch --no-track -C dev origin/main`, which keeps uncommitted changes
+    (or refuses to switch).
+  - **Different hash or a conflict:** `dev` has unmerged work. Never reset it; if
+    `main` moved on, ask the owner before merging `origin/main` into `dev`.
+  - **`dev` missing:** create it with the same `git switch` command.
+
 - When asked for a commit message, use Conventional Commits (`feat`, `fix`,
   `refactor`, `docs`, `chore`, `style`). Mark breaking changes with `!` and a
   `BREAKING CHANGE:` footer.

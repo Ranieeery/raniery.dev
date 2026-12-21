@@ -5,7 +5,7 @@ description: Add, edit or remove a project in the Projects section (profile.ts p
 
 # Add or change a project
 
-A project lives in two layers:
+A project lives in up to three layers:
 
 1. `src/content/profile.ts` → `projects` array:
    ```ts
@@ -27,6 +27,9 @@ A project lives in two layers:
    camelCaseId: { name: "...", summary: "..." },             // when name is null
    camelCaseId: { summary: "...", previewAlt: "..." },       // when preview is set
    ```
+3. `src/content/resume/{pt,en}.ts` → `projects.<id>`: one resume line, only for
+   projects printed on the resume. The entry is optional, so the build does not
+   ask for it; ask the owner whether a new project goes there.
 
 `ProjectId` is derived from `profile.ts`, so after step 1 the build fails until
 both dictionaries have the entry. That is the check; don't loosen the types.
@@ -43,11 +46,10 @@ both dictionaries have the entry. That is the check; don't loosen the types.
   vs "Backend", …).
 - Stack names as the ecosystem writes them ("Spring Boot 3", "PostgreSQL",
   "Tailwind CSS").
-- Removing a project: delete it from `profile.ts` and both dictionaries; leave
-  no unused keys.
+- Removing a project: delete it from `profile.ts`, both dictionaries and the
+  resume copy; leave no unused keys.
 
 ## Finish
 
-Run `npm run build`, `npm run lint`, `npm run format:check`. This is a `feat`
-(new project) or `fix` (corrected data) for the version bump; see the `ship`
-skill.
+Run the `verify` skill. This is a `feat` (new project) or `fix` (corrected data)
+for the version bump; see the `prepare-commit` skill.
