@@ -6,7 +6,8 @@ type ExperienceTimelineProps = { children: ReactNode };
 
 /**
  * Vertical timeline container whose accent fill draws down as the user scrolls
- * through the Experience section. Stays static under `prefers-reduced-motion`.
+ * through the Experience section, lighting each `data-timeline-dot` it reaches.
+ * Stays full and lit under `prefers-reduced-motion`.
  */
 export function ExperienceTimeline({ children }: ExperienceTimelineProps) {
   const listRef = useRef<HTMLOListElement>(null);
@@ -17,11 +18,25 @@ export function ExperienceTimeline({ children }: ExperienceTimelineProps) {
     const fill = fillRef.current;
     if (!list || !fill) return;
 
+    const dots = list.querySelectorAll<HTMLElement>("[data-timeline-dot]");
+
+    // Offsets, unlike client rects, ignore the reveal and fill transforms.
+    function lightDots(progress: number) {
+      const reached = fill!.offsetTop + fill!.offsetHeight * progress;
+      for (const dot of dots) {
+        const item = dot.offsetParent as HTMLElement | null;
+        const center =
+          (item?.offsetTop ?? 0) + dot.offsetTop + dot.offsetHeight / 2;
+        dot.toggleAttribute("data-lit", reached >= center);
+      }
+    }
+
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reduce) {
       fill.style.transform = "scaleY(1)";
+      lightDots(1);
       return;
     }
 
@@ -35,6 +50,7 @@ export function ExperienceTimeline({ children }: ExperienceTimelineProps) {
         Math.max(0, (window.innerHeight * 0.7 - rect.top) / rect.height)
       );
       fill!.style.transform = `scaleY(${progress})`;
+      lightDots(progress);
     }
 
     function schedule() {

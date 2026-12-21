@@ -44,9 +44,8 @@ export const en: SameShape<typeof pt> = {
   about: {
     title: "About",
     paragraphs: [
-      "Backend software engineer with 3+ years of experience in Java and Go, building and integrating microservices via REST, gRPC, SOAP, and messaging (RabbitMQ) with Kong API Gateway on Kubernetes.",
-      "Day to day, I build microservices, use observability (Grafana, Kibana/Elastic) to investigate and fix bugs in testing and production, and take part in on-call shifts for production changes. Outside work, I study system design and generative AI, and build and maintain personal projects in production.",
-      "Open to remote backend engineering roles (Brazil or international) where I can work on large-scale systems, architecture, performance, and AI applications.",
+      "Backend software engineer working in Java and Go. I build and integrate microservices over REST, gRPC, SOAP, and RabbitMQ, with Kong and Kubernetes, and share the on-call rotation that keeps them running in production.",
+      "Outside work, I study system design and generative AI and run my own projects in production. Open to remote backend roles, in Brazil or abroad, focused on large-scale systems, architecture, performance, and AI applications.",
     ],
     facts: [
       { label: "Focus", value: "Backend · Java · Go" },
@@ -65,7 +64,7 @@ export const en: SameShape<typeof pt> = {
         highlights: [
           "Cut the latency of a request with ~22k lines of input, in a production microservice, from **24.7s to 844ms (~29x faster)** by identifying an O(n²) bottleneck and rewriting it in O(n), unblocking a change that kept timing out.",
           "Develop REST APIs, orchestrators, and middlewares in Go for production services, including workloads handling up to **30M requests/day**.",
-          "Modernized **22 legacy services** in UAT by fixing Dockerfiles, Helm charts, and incompatible SDKs and migrating repos to current GitLab CI/CD pipelines.",
+          "Modernized **22 legacy services** through UAT to production, fixing Dockerfiles, Helm charts, and incompatible SDKs and moving their pipelines from the company's self-hosted GitLab to GitLab.com.",
           "Shipped **40+ production changes** during overnight maintenance windows with **zero rollbacks**, and handle on-call incidents within SLA with no escalations by isolating cascading failures across Kibana/Elastic logs and Grafana metrics.",
           "Traced recurring 401 errors in dev/QA via X-Kong-Request-Id to misconfigured Kong routes; fixed **5 routes** and published a **runbook** so other engineers can resolve the issue independently.",
         ],
@@ -77,10 +76,10 @@ export const en: SameShape<typeof pt> = {
           "Ticketing technology for public transport in over 150 cities",
         location: "Belo Horizonte, MG (Remote)",
         highlights: [
-          "Collaborated on the migration of a legacy **C++ application to the web** using Spring Framework and AngularJS.",
-          "Designed and optimized SQL queries for relational databases, reducing response time by **30%**.",
-          "Designed and implemented REST APIs with Spring and Hibernate, efficiently integrating internal systems.",
-          "Automated builds with Maven and managed database migrations with Liquibase, ensuring consistent CI/CD.",
+          "Migrated reports from a legacy **C++** desktop application to the company's web app (Spring and AngularJS), giving clients browser access.",
+          "Cut a report's SQL query time by **30%**, making a report that used to time out possible to generate.",
+          "Implemented REST APIs with Spring and Hibernate to integrate internal systems.",
+          "Automated builds with Maven and database migrations with Liquibase.",
         ],
       },
     },
@@ -189,11 +188,6 @@ export const en: SameShape<typeof pt> = {
     copyEmail: "Copy email",
     copied: "Copied",
     copyFailed: "Couldn't copy",
-    details: [
-      { label: "Interests", value: "Backend & AI engineering" },
-      { label: "Work model", value: "Remote · Brazil & international" },
-      { label: "Timezone", value: "UTC−3" },
-    ],
   },
   notFound: {
     title: "Page not found",

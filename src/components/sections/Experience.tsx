@@ -29,8 +29,11 @@ export function Experience({ locale, dict, index }: ExperienceProps) {
             >
               <span
                 aria-hidden
+                data-timeline-dot
                 className={`absolute top-[0.55rem] -left-7 size-2.25 rounded-full sm:-left-9 ${
-                  isCurrent ? "neon-dot" : "border border-subtle bg-bg"
+                  isCurrent
+                    ? "current-dot"
+                    : "border border-subtle bg-bg transition-colors duration-200 data-lit:border-accent data-lit:bg-accent"
                 }`}
               />
               <p className="font-mono text-xs leading-7 text-subtle">

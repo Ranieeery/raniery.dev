@@ -43,23 +43,9 @@ export function Contact({ locale, dict, index }: ContactProps) {
         </div>
       </div>
 
-      <dl
-        data-reveal
-        className="mt-12 grid gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-3"
-      >
-        {t.details.map((item) => (
-          <div key={item.label}>
-            <dt className="font-mono text-xs tracking-wider text-subtle uppercase">
-              {item.label}
-            </dt>
-            <dd className="mt-2 font-medium">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-
       <ul
         data-reveal
-        className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-8"
+        className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-8"
       >
         {profile.social.map((link) => (
           <li key={link.id}>

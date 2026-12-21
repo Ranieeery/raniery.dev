@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LanguageSwitcher } from "@/components/controls/LanguageSwitcher";
 import { ThemeToggle } from "@/components/controls/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
@@ -6,6 +5,7 @@ import { profile } from "@/content/profile";
 import { locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { DesktopNav } from "./DesktopNav";
+import { HomeLink } from "./HomeLink";
 import { MobileMenu } from "./MobileMenu";
 import { getNavItems } from "./nav-items";
 import { ReadingProgress } from "./ReadingProgress";
@@ -19,13 +19,12 @@ export function Header({ locale, dict }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg print:hidden">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link
-          href={`/${locale}`}
-          aria-label={`${profile.name}, ${dict.a11y.homeLink}`}
-          className="-mx-2 inline-flex min-h-11 items-center rounded-full px-2 transition-opacity duration-200 hover:opacity-75"
+        <HomeLink
+          locale={locale}
+          label={`${profile.name}, ${dict.a11y.homeLink}`}
         >
           <Logo />
-        </Link>
+        </HomeLink>
 
         <div className="flex items-center gap-1">
           <DesktopNav

@@ -83,7 +83,7 @@ export function Hero({ locale, dict }: HeroProps) {
             <li className="inline-flex items-center gap-2">
               <span
                 aria-hidden
-                className="neon-dot inline-block size-1.5 rounded-full"
+                className="current-dot current-dot-live inline-block size-1.5 rounded-full"
               />
               {t.current}
             </li>
